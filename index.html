@@ -14,19 +14,11 @@
   <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-
-  <div class="announcement-bar">
-    <div class="container announcement-inner">
-      <span class="announcement-dot" aria-hidden="true"></span>
-      <span>RRHS Chapter launched December 2026. Recruiting our founding cohort and scoping first Central Texas nonprofit builds.</span>
-      <a href="join.html" class="announcement-link">Join early</a>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="container nav-inner">
@@ -60,11 +52,18 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero with Seamless Banner -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Round Rock High School &middot; Central Texas</p>
+      <div class="container">
+        <div class="hero-banner-wrap">
+          <img src="assets/rrhs_en4ac_banner.jpeg" alt="RRHS En4AC Round Rock High School chapter banner" class="hero-banner" />
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-meta-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Inaugural RRHS Cohort &middot; Launched December 2026</span>
+          </div>
           <h1>Engineering for Community Impact.</h1>
           <p class="hero-lead">
             Founded at Round Rock High School as part of the Enrichment For A Cause network (<a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer" class="inline-link">en4ac.org</a>), RRHS En4AC connects student engineers and designers with Central Texas nonprofits to build free software, hardware, assistive technology, and digital tools. All experience levels are welcome.
@@ -78,56 +77,33 @@
               </svg>
             </a>
             <a href="partners.html" class="btn btn-secondary">Partner With Us</a>
-          </div>
-          <p class="hero-note">
-            Want to see how teams deliver work? <a href="projects.html" class="inline-link">View our workflow and En4AC network track record</a>.
-          </p>
-        </div>
-
-        <div class="hero-media-card">
-          <div class="hero-banner-frame">
-            <img src="assets/rrhs_en4ac_banner.jpeg" alt="RRHS En4AC Round Rock High School chapter banner" class="hero-banner" />
-          </div>
-          <div class="hero-media-meta">
-            <div class="meta-cell">
-              <span>Chapter Status</span>
-              <strong>Inaugural Cohort (Dec 2026)</strong>
-            </div>
-            <div class="meta-cell">
-              <span>Nonprofit Cost</span>
-              <strong>$0 Pro Bono Builds</strong>
-            </div>
+            <a href="projects.html" class="btn btn-ghost">See how projects work &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Network Credibility Strip -->
-    <section class="network-strip" aria-label="En4AC Network Track Record">
-      <div class="container network-strip-inner">
-        <div class="network-copy">
-          <h2>New Round Rock Chapter. Proven Network Model.</h2>
-          <p>
-            RRHS En4AC brings the student engineering model established at the main Westlake High School chapter (<a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer" class="inline-link">en4ac.org</a>) to Round Rock. While our local chapter scopes its first builds, our workflow is backed by completed En4AC network projects spanning environmental sensors and assistive technology.
-          </p>
-        </div>
-
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-value">60+</div>
-            <div class="stat-label">Members across En4AC</div>
+    <!-- Network Track Record Strip -->
+    <section class="network-band" aria-label="En4AC Network Track Record">
+      <div class="container">
+        <div class="network-grid">
+          <div class="network-cell">
+            <h2>New Round Rock Chapter. Proven Network Model.</h2>
+            <p>
+              RRHS En4AC expands the student engineering model established at the flagship Westlake High School chapter (<a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer" class="inline-link">en4ac.org</a>). While our RRHS chapter scopes its first local builds, our workflow is backed by completed Westlake projects in environmental sensors and assistive technology.
+            </p>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">100+</div>
-            <div class="stat-label">Network volunteer hours</div>
+          <div class="network-cell">
+            <div class="metric-val">60+</div>
+            <div class="metric-label">Members across the En4AC network</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">3</div>
-            <div class="stat-label">Central Texas schools</div>
+          <div class="network-cell">
+            <div class="metric-val">100+</div>
+            <div class="metric-label">Network student volunteer hours</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">$0</div>
-            <div class="stat-label">Cost to nonprofit partners</div>
+          <div class="network-cell">
+            <div class="metric-val">$0</div>
+            <div class="metric-label">Cost to Central Texas nonprofits</div>
           </div>
         </div>
       </div>
@@ -138,89 +114,89 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">Capabilities</p>
+            <span class="kicker">Capabilities</span>
             <h2>What RRHS Teams Build</h2>
             <p class="section-lead">
-              Small student teams collaborate directly with nonprofit staff to deliver practical, low-maintenance tools tailored to daily operations.
+              Small student pods partner directly with nonprofit staff to deliver practical, low-maintenance tools at zero cost.
             </p>
           </div>
           <a href="projects.html" class="text-link">
-            Explore tracks &amp; workflow
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            View project tracks &amp; workflow
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
         </div>
 
-        <div class="capabilities-grid">
-          <article class="capability-card reveal">
-            <div class="cap-top">
-              <span class="cap-num">01</span>
-              <svg class="cap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="bento-grid reveal">
+          <article class="bento-item">
+            <div class="bento-top">
+              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
+              <span class="bento-index">01</span>
             </div>
             <h3>Software &amp; Data Systems</h3>
-            <p>Custom tools that replace messy spreadsheets and save staff hours on tracking, reporting, and coordination.</p>
-            <ul class="cap-examples">
-              <li>Volunteer &amp; donor trackers</li>
+            <p>Custom tools that replace cluttered spreadsheets and save staff hours on daily tracking, reporting, and coordination.</p>
+            <ul class="bento-list">
+              <li>Donor &amp; volunteer trackers</li>
               <li>Inventory databases</li>
               <li>Impact dashboards</li>
             </ul>
           </article>
 
-          <article class="capability-card reveal">
-            <div class="cap-top">
-              <span class="cap-num">02</span>
-              <svg class="cap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <article class="bento-item">
+            <div class="bento-top">
+              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
                 <rect x="9" y="9" width="6" height="6"></rect>
                 <path d="M15 2v2"></path><path d="M15 20v2"></path>
                 <path d="M2 15h2"></path><path d="M20 15h2"></path>
               </svg>
+              <span class="bento-index">02</span>
             </div>
             <h3>Hardware &amp; CAD</h3>
-            <p>Physical prototypes, 3D-printed assistive devices, and low-cost environmental sensor kits designed for real users.</p>
-            <ul class="cap-examples">
+            <p>Physical prototypes, 3D-printed assistive devices, and low-cost environmental sensor kits engineered for real users.</p>
+            <ul class="bento-list">
               <li>Assistive switches &amp; grips</li>
-              <li>Environmental sensor kits</li>
+              <li>Water &amp; sensor kits</li>
               <li>Custom 3D-printed parts</li>
             </ul>
           </article>
 
-          <article class="capability-card reveal">
-            <div class="cap-top">
-              <span class="cap-num">03</span>
-              <svg class="cap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <article class="bento-item">
+            <div class="bento-top">
+              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                 <line x1="3" y1="9" x2="21" y2="9"></line>
                 <line x1="9" y1="21" x2="9" y2="9"></line>
               </svg>
+              <span class="bento-index">03</span>
             </div>
             <h3>Web &amp; Digital Design</h3>
-            <p>Clear, mobile-ready websites, sponsorship packets, visual guides, and outreach media that help communities find your services.</p>
-            <ul class="cap-examples">
+            <p>Clear, mobile-friendly websites, sponsorship packets, and step-by-step guides that help neighbors reach your programs.</p>
+            <ul class="bento-list">
               <li>Website refreshes</li>
               <li>Sponsorship packets</li>
               <li>Digital literacy guides</li>
             </ul>
           </article>
 
-          <article class="capability-card reveal">
-            <div class="cap-top">
-              <span class="cap-num">04</span>
-              <svg class="cap-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <article class="bento-item">
+            <div class="bento-top">
+              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
+              <span class="bento-index">04</span>
             </div>
             <h3>STEM Outreach &amp; Volunteering</h3>
-            <p>Hands-on workshops, youth coding kits, and student volunteers supporting schools and community tech programs.</p>
-            <ul class="cap-examples">
+            <p>Hands-on workshops, youth coding kits, and student volunteers supporting local schools and community tech events.</p>
+            <ul class="bento-list">
               <li>Youth STEM kits</li>
               <li>Robotics &amp; CAD tutoring</li>
               <li>Senior tech help desks</li>
@@ -230,128 +206,125 @@
       </div>
     </section>
 
-    <!-- Audience Split: Students vs Nonprofits -->
-    <section class="section section-tint">
+    <!-- Two-Column Audience Split -->
+    <section class="section section-surface">
       <div class="container">
         <div class="section-head-narrow reveal">
-          <p class="eyebrow">Where to Start</p>
-          <h2>Built for Two Communities</h2>
+          <span class="kicker">Where to Start</span>
+          <h2>Two Ways to Get Involved</h2>
         </div>
 
-        <div class="audience-split">
-          <article class="audience-card audience-students reveal">
+        <div class="split-grid">
+          <article class="split-card split-card-accent reveal">
             <div>
-              <p class="eyebrow">For RRHS Students</p>
+              <span class="kicker">For RRHS Students</span>
               <h3>Join the Founding Cohort</h3>
               <p>
-                Joining right now means building RRHS En4AC from day one. Pick up real coding, CAD, or design skills in a small pod, or step into an open officer seat.
+                Students signing up right now shape RRHS En4AC from day one. Pick up coding, CAD, or design skills in a small build pod, or apply for an open founding officer role.
               </p>
-              <ul class="audience-list">
+              <ul class="check-list">
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   <span>Open to grades 9 to 12 with zero prerequisites</span>
                 </li>
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Ground-floor leadership and project ownership</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Ground-floor leadership and real project ownership</span>
                 </li>
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Real deliverables for Central Texas organizations</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Deliverables built for real Central Texas organizations</span>
                 </li>
               </ul>
             </div>
-            <div class="audience-actions">
-              <a href="join.html" class="btn btn-primary">Member Profile &amp; Officer Roles</a>
+            <div class="split-actions">
+              <a href="join.html" class="btn btn-primary">Membership Application &amp; Officers</a>
             </div>
           </article>
 
-          <article class="audience-card audience-nonprofits reveal">
+          <article class="split-card reveal">
             <div>
-              <p class="eyebrow">For Central Texas Nonprofits</p>
+              <span class="kicker">For Central Texas Nonprofits</span>
               <h3>Scope Our First Builds</h3>
               <p>
-                Become a founding partner for our Winter 2026 / Spring 2027 cohort. Tell us what slows your staff down, and our student leads will scope a zero-cost prototype.
+                Become a founding partner for our Winter 2026 / Spring 2027 cycle. Share what slows your staff down, and our student leads will scope a zero-cost prototype.
               </p>
-              <ul class="audience-list">
+              <ul class="check-list">
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   <span>Dedicated student build pod at $0 cost</span>
                 </li>
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Light staff commitment with a 15-minute intro call</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Light staff commitment starting with a 15-minute call</span>
                 </li>
                 <li>
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Clean handoff docs so your team owns the final tool</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Clean handoff documentation so your staff owns the tool</span>
                 </li>
               </ul>
             </div>
-            <div class="audience-actions">
-              <a href="partners.html" class="btn btn-light">Propose a Project</a>
-              <a href="mailto:rrhs.en4ac@gmail.com?subject=RRHS%20En4AC%20Partnership%20Inquiry" class="btn btn-outline-light">Email Our Team</a>
+            <div class="split-actions">
+              <a href="partners.html" class="btn btn-secondary">Propose a Project</a>
+              <a href="mailto:rrhs.en4ac@gmail.com?subject=RRHS%20En4AC%20Partnership%20Inquiry" class="btn btn-ghost">Email our team &rarr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Chapter Leadership & Meeting Logistics -->
+    <!-- Chapter Leadership & Logistics -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">Chapter Leadership</p>
+            <span class="kicker">Chapter Leadership</span>
             <h2>Who Runs RRHS En4AC</h2>
             <p class="section-lead">
-              Launched by Round Rock High School students in partnership with the founding En4AC organization.
+              Launched by Round Rock High School students in alignment with the founding En4AC organization.
             </p>
           </div>
           <a href="join.html#leadership" class="text-link">
             Apply for an officer role
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
         </div>
 
-        <div class="leadership-grid">
+        <div class="people-grid">
           <article class="person-card reveal">
-            <span class="person-avatar" aria-hidden="true">SA</span>
             <span class="person-role">RRHS Chapter Founder</span>
             <h3>Savir Anand</h3>
             <p>Leads chapter launch, Central Texas nonprofit outreach, and inaugural team formation at Round Rock High School.</p>
           </article>
 
           <article class="person-card reveal">
-            <span class="person-avatar" aria-hidden="true">MK</span>
             <span class="person-role">RRHS Member &amp; En4AC Co-Founder</span>
             <h3>Manit Kalra</h3>
             <p>Co-founder of Enrichment For A Cause and RRHS chapter member guiding project scoping and network alignment with en4ac.org.</p>
           </article>
 
           <article class="person-card person-card-open reveal">
-            <span class="person-avatar" aria-hidden="true">+</span>
             <span class="person-role">Now Recruiting</span>
             <h3>Founding Officers</h3>
-            <p>We are selecting Project Managers, Tech Leads, Research Leads, and Outreach Leads for our inaugural year.</p>
-            <a href="join.html" class="text-link">See open roles</a>
+            <p>Selecting Project Managers, Tech Leads, Research Leads, and Outreach Leaders for our inaugural year.</p>
+            <a href="join.html#leadership" class="text-link">View open officer seats &rarr;</a>
           </article>
         </div>
 
-        <div class="logistics-bar reveal">
-          <div class="logistics-item">
+        <div class="logistics-strip reveal">
+          <div class="logistics-cell">
             <span>Meeting Schedule</span>
-            <p>First interest meeting TBA. Fill out the <a href="join.html" class="inline-link">Member Profile</a> for room and time updates.</p>
+            <p>First interest meeting TBA. Submit the <a href="join.html" class="inline-link">Membership Application</a> for room and time updates.</p>
           </div>
-          <div class="logistics-item">
+          <div class="logistics-cell">
             <span>Campus &amp; Sponsor</span>
-            <!-- Update the sponsor name below once confirmed with RRHS -->
-            <p>Round Rock High School (RRISD). Faculty sponsor details shared at our interest meeting.</p>
+            <!-- Replace with confirmed sponsor name once finalized -->
+            <p>Round Rock High School (RRISD). Faculty sponsor details shared at our first interest meeting.</p>
           </div>
-          <div class="logistics-item">
+          <div class="logistics-cell">
             <span>Direct Contact</span>
             <p><a href="mailto:rrhs.en4ac@gmail.com" class="inline-link">rrhs.en4ac@gmail.com</a></p>
           </div>
@@ -375,19 +348,19 @@
         </div>
 
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3>Pages</h3>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects &amp; Workflow</a></li>
-            <li><a href="join.html">Join the Chapter</a></li>
-            <li><a href="partners.html">Nonprofit Partners</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="join.html">Join</a></li>
+            <li><a href="partners.html">Partners</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h3>Student Forms</h3>
           <ul>
-            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Member Profile</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Membership Application</a></li>
             <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbQFPYLOzvBF_XZDPJc3x3jepThi-WCD6zPeibc2m7MfDJuA/viewform" target="_blank" rel="noopener noreferrer">Officer Application</a></li>
           </ul>
         </div>
@@ -395,7 +368,7 @@
         <div class="footer-col">
           <h3>Network &amp; Contact</h3>
           <ul>
-            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">Main En4AC Network (en4ac.org)</a></li>
+            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">En4AC Network (en4ac.org)</a></li>
             <li><a href="mailto:rrhs.en4ac@gmail.com">rrhs.en4ac@gmail.com</a></li>
           </ul>
         </div>

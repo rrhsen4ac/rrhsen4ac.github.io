@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile navigation drawer
+  // Mobile navigation drawer
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.getElementById('primary-nav');
 
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Project track filter tabs (projects.html)
+  // Filterable capability rows on projects.html
   const filterButtons = document.querySelectorAll('[data-filter]');
   const trackRows = document.querySelectorAll('[data-track]');
 
@@ -56,16 +56,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         trackRows.forEach((row) => {
           const track = row.getAttribute('data-track');
-          const shouldShow = selected === 'all' || track === selected;
-          row.classList.toggle('is-hidden', !shouldShow);
+          row.classList.toggle('is-hidden', selected !== 'all' && track !== selected);
         });
       });
     });
   }
 
-  // 3. FAQ accordions (join.html and partners.html)
-  const faqTriggers = document.querySelectorAll('.faq-trigger');
-  faqTriggers.forEach((trigger) => {
+  // FAQ accordions
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const item = trigger.closest('.faq-item');
       const expanded = trigger.getAttribute('aria-expanded') === 'true';
@@ -76,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Copy email with toast feedback
+  // Copy email with toast feedback
   const toast = document.getElementById('toast');
   let toastTimer = null;
 
@@ -90,8 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2600);
   }
 
-  const copyButtons = document.querySelectorAll('[data-copy-email]');
-  copyButtons.forEach((button) => {
+  document.querySelectorAll('[data-copy-email]').forEach((button) => {
     button.addEventListener('click', () => {
       const email = button.getAttribute('data-copy-email');
       const label = button.querySelector('.copy-label');
@@ -100,11 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const onCopied = () => {
         button.classList.add('is-copied');
         if (label) label.textContent = 'Copied to clipboard';
-        showToast('Copied ' + email + ' to clipboard');
+        showToast('Copied ' + email);
         setTimeout(() => {
           button.classList.remove('is-copied');
           if (label) label.textContent = originalText;
-        }, 2500);
+        }, 2400);
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -131,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.removeChild(temp);
   }
 
-  // 5. Subtle scroll reveal
+  // Scroll reveal
   const revealItems = document.querySelectorAll('.reveal');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -147,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
 
     revealItems.forEach((el) => observer.observe(el));
