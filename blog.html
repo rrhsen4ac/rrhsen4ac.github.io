@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog &amp; Updates | RRHS En4AC</title>
+  <meta name="description" content="Progress updates, chapter milestones, project logs, and community event recaps from RRHS En4AC at Round Rock High School." />
+  <meta property="og:title" content="Blog &amp; Updates | RRHS En4AC" />
+  <meta property="og:description" content="Follow what Round Rock High School's En4AC chapter has built and launched so far." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rrhsen4ac.github.io/blog.html" />
+  <meta property="og:image" content="https://rrhsen4ac.github.io/assets/rrhs_en4ac_banner.jpeg" />
+  <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="brand-logo" />
+        <span class="brand-text">
+          <strong>RRHS En4AC</strong>
+          <span>Enrichment For A Cause</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html" class="active" aria-current="page">Blog</a>
+        <a href="join.html">Join</a>
+        <a href="partners.html" class="nav-cta">Partner With Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="kicker">Chapter Log &amp; Updates</span>
+          <h1>What We Have Done So Far.</h1>
+          <p class="page-lead">
+            A running log of RRHS En4AC milestones, project progress, nonprofit partner updates, and club announcements as we build out our chapter at Round Rock High School.
+          </p>
+        </div>
+
+        <aside class="status-panel" aria-label="Blog summary">
+          <span class="tag tag-green">
+            <span class="status-dot" aria-hidden="true"></span>
+            Active Log
+          </span>
+          <dl class="status-list">
+            <div>
+              <dt>Total Updates</dt>
+              <dd id="blog-count">0</dd>
+            </div>
+            <div>
+              <dt>Latest Entry</dt>
+              <dd id="blog-latest">December 2026</dd>
+            </div>
+            <div>
+              <dt>Chapter Cycle</dt>
+              <dd>2026 / 2027</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter updates by category">
+          <button type="button" class="filter-btn is-active" data-blog-filter="all" aria-pressed="true">All Updates</button>
+          <button type="button" class="filter-btn" data-blog-filter="Chapter News" aria-pressed="false">Chapter News</button>
+          <button type="button" class="filter-btn" data-blog-filter="Projects" aria-pressed="false">Projects</button>
+          <button type="button" class="filter-btn" data-blog-filter="Outreach" aria-pressed="false">Outreach</button>
+          <button type="button" class="filter-btn" data-blog-filter="Events" aria-pressed="false">Events</button>
+        </div>
+
+        <div id="blog-feed" class="blog-feed" aria-live="polite">
+          <noscript>
+            <p class="blog-empty">Enable JavaScript to view RRHS En4AC blog updates.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="split-grid">
+          <div class="split-card split-card-accent reveal">
+            <div>
+              <span class="kicker">For RRHS Students</span>
+              <h3>Want to Be Part of the Next Update?</h3>
+              <p>Submit the Membership Application to join a project pod or get notified about our upcoming interest meeting.</p>
+            </div>
+            <div class="split-actions">
+              <a href="join.html" class="btn btn-primary">Go to Membership Application</a>
+            </div>
+          </div>
+
+          <div class="split-card reveal">
+            <div>
+              <span class="kicker">For Central Texas Nonprofits</span>
+              <h3>Have a Project for Our Teams?</h3>
+              <p>Reach out to schedule a 15-minute intro call and scope a free software, hardware, or design build for your organization.</p>
+            </div>
+            <div class="split-actions">
+              <a href="partners.html" class="btn btn-secondary">Partner With Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand">
+            <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="brand-logo" />
+            <span class="brand-text">
+              <strong>RRHS En4AC</strong>
+              <span>Enrichment For A Cause</span>
+            </span>
+          </a>
+          <p>Round Rock High School student engineers and designers building free technical tools for Central Texas nonprofits.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="join.html">Join</a></li>
+            <li><a href="partners.html">Partners</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Student Forms</h3>
+          <ul>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Membership Application</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbQFPYLOzvBF_XZDPJc3x3jepThi-WCD6zPeibc2m7MfDJuA/viewform" target="_blank" rel="noopener noreferrer">Officer Application</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Network &amp; Contact</h3>
+          <ul>
+            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">En4AC Network (en4ac.org)</a></li>
+            <li><a href="mailto:rrhs.en4ac@gmail.com">rrhs.en4ac@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 RRHS En4AC. Part of Enrichment For A Cause.</p>
+        <p>Round Rock, Texas</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

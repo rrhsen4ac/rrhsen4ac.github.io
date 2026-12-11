@@ -149,4 +149,179 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealItems.forEach((el) => observer.observe(el));
   }
+  const blogFeed = document.getElementById('blog-feed');
+
+  if (blogFeed && Array.isArray(window.RRHS_POSTS)) {
+    const posts = window.RRHS_POSTS;
+    const countEl = document.getElementById('blog-count');
+    const latestEl = document.getElementById('blog-latest');
+    const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
+    const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+
+    if (countEl) countEl.textContent = String(posts.length);
+    if (latestEl && posts.length > 0) latestEl.textContent = posts[0].date;
+
+    function buildPostElement(post, index) {
+      const article = document.createElement('article');
+      article.className = 'blog-entry';
+      article.id = post.id;
+
+      const shouldExpand = initialHash ? post.id === initialHash : index === 0;
+      if (shouldExpand) article.classList.add('is-expanded');
+      if (initialHash && post.id === initialHash) article.classList.add('is-highlighted');
+
+      // Left metadata column
+      const meta = document.createElement('div');
+      meta.className = 'blog-meta';
+
+      const dateEl = document.createElement('time');
+      dateEl.className = 'blog-date';
+      dateEl.textContent = post.date;
+
+      const tagEl = document.createElement('span');
+      tagEl.className = 'tag tag-gold';
+      tagEl.textContent = post.category;
+
+      meta.appendChild(dateEl);
+      meta.appendChild(tagEl);
+
+      if (post.author) {
+        const authorEl = document.createElement('span');
+        authorEl.className = 'blog-author';
+        authorEl.textContent = 'By ' + post.author;
+        meta.appendChild(authorEl);
+      }
+
+      // Right content column
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'blog-body';
+
+      const titleEl = document.createElement('h2');
+      titleEl.textContent = post.title;
+
+      const summaryEl = document.createElement('p');
+      summaryEl.className = 'blog-summary';
+      summaryEl.textContent = post.summary;
+
+      bodyWrap.appendChild(titleEl);
+      bodyWrap.appendChild(summaryEl);
+
+      const details = document.createElement('div');
+      details.className = 'blog-details';
+
+      if (Array.isArray(post.body)) {
+        post.body.forEach((paragraph) => {
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          details.appendChild(p);
+        });
+      }
+
+      if (Array.isArray(post.highlights) && post.highlights.length > 0) {
+        const ul = document.createElement('ul');
+        ul.className = 'blog-highlights';
+        post.highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        details.appendChild(ul);
+      }
+
+      if (post.image) {
+        const figure = document.createElement('figure');
+        figure.className = 'blog-media';
+        const img = document.createElement('img');
+        img.src = post.image;
+        img.alt = post.imageAlt || post.title;
+        img.loading = 'lazy';
+        figure.appendChild(img);
+        details.appendChild(figure);
+      }
+
+      bodyWrap.appendChild(details);
+
+      // Action row
+      const actions = document.createElement('div');
+      actions.className = 'blog-actions';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'blog-toggle';
+      toggleBtn.setAttribute('aria-expanded', String(shouldExpand));
+      toggleBtn.textContent = shouldExpand ? 'Collapse update' : 'Read full update';
+
+      toggleBtn.addEventListener('click', () => {
+        const expanded = article.classList.toggle('is-expanded');
+        toggleBtn.setAttribute('aria-expanded', String(expanded));
+        toggleBtn.textContent = expanded ? 'Collapse update' : 'Read full update';
+      });
+
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'blog-share';
+      shareBtn.textContent = 'Copy link';
+
+      shareBtn.addEventListener('click', () => {
+        const url = window.location.origin + window.location.pathname + '#' + post.id;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Update link copied')).catch(() => {
+            fallbackCopy(url);
+            showToast('Update link copied');
+          });
+        } else {
+          fallbackCopy(url);
+          showToast('Update link copied');
+        }
+      });
+
+      actions.appendChild(toggleBtn);
+      actions.appendChild(shareBtn);
+      bodyWrap.appendChild(actions);
+
+      article.appendChild(meta);
+      article.appendChild(bodyWrap);
+      return article;
+    }
+
+    function renderPosts(category) {
+      blogFeed.innerHTML = '';
+      const filtered = category === 'all'
+        ? posts
+        : posts.filter((post) => post.category === category);
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'blog-empty';
+        empty.textContent = 'No updates in this category yet. Check back as our teams launch new work.';
+        blogFeed.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((post, index) => {
+        blogFeed.appendChild(buildPostElement(post, index));
+      });
+    }
+
+    blogFilterBtns.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('data-blog-filter');
+        blogFilterBtns.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderPosts(selected);
+      });
+    });
+
+    renderPosts('all');
+
+    if (initialHash) {
+      const target = document.getElementById(initialHash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
 });
