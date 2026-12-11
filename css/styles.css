@@ -24,7 +24,7 @@ body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-dark);
   background-image:
-    radial-gradient(circle at 15% 0%, rgba(107, 17, 34, 0.22), transparent 45%),
+    radial-gradient(circle at 20% 0%, rgba(107, 17, 34, 0.25), transparent 45%),
     linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
@@ -43,14 +43,14 @@ a {
 }
 
 .container {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
 /* Navbar */
 .navbar {
-  background: rgba(14, 14, 18, 0.85);
+  background: rgba(14, 14, 18, 0.88);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -99,18 +99,28 @@ a {
   color: var(--text-main);
 }
 
-/* Hero */
+/* Hero & Seamless Banner */
 .hero {
-  padding: 44px 0 72px;
+  padding: 16px 0 84px;
   text-align: center;
 }
 
 .banner-wrap {
-  border-radius: 16px;
+  position: relative;
+  max-width: 1060px;
+  margin: 0 auto 24px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  margin-bottom: 36px;
+}
+
+/* Soft fade on bottom and sides so the banner melts into the page */
+.banner-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(14, 14, 18, 0.25) 0%, transparent 18%, transparent 65%, var(--bg-dark) 100%),
+    linear-gradient(to right, var(--bg-dark) 0%, transparent 12%, transparent 88%, var(--bg-dark) 100%);
 }
 
 .hero-banner {
@@ -140,7 +150,7 @@ a {
 
 .subtitle {
   max-width: 700px;
-  margin: 0 auto 32px;
+  margin: 0 auto 34px;
   color: var(--text-muted);
   font-size: 1.08rem;
 }
@@ -149,7 +159,7 @@ a {
 .contact-actions {
   display: flex;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
@@ -200,7 +210,7 @@ a {
 
 /* Sections & Grids */
 .section {
-  padding: 84px 0;
+  padding: 96px 0;
 }
 
 .section-alt {
@@ -210,56 +220,60 @@ a {
 }
 
 .section-header {
-  margin-bottom: 42px;
+  margin-bottom: 48px;
 }
 
 .section h2 {
-  font-size: 2.1rem;
+  font-size: 2.15rem;
   letter-spacing: -0.02em;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .section-intro {
   color: var(--text-muted);
   max-width: 640px;
+  font-size: 1.02rem;
 }
 
 /* Spaced 2x2 grid for What We Build */
 .grid-build {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
+  gap: 36px;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 28px;
+  gap: 32px;
 }
 
 /* Cards */
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 28px;
+  border-radius: 16px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-spacious {
-  padding: 36px;
+  padding: 38px 34px;
+  gap: 6px;
 }
 
 .card-spacious p {
   margin-bottom: 0;
+  line-height: 1.7;
 }
 
 .card:hover {
   border-color: rgba(217, 184, 114, 0.45);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .card-highlight {
@@ -273,24 +287,24 @@ a {
   color: var(--gold);
   background: rgba(217, 184, 114, 0.1);
   border: 1px solid rgba(217, 184, 114, 0.22);
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
+  font-size: 1.35rem;
+  margin-bottom: 8px;
 }
 
 .card p {
   color: var(--text-muted);
   font-size: 0.96rem;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   flex-grow: 1;
 }
 
@@ -356,7 +370,7 @@ a {
 
 /* Footer */
 .footer {
-  padding: 32px 0;
+  padding: 36px 0;
   color: var(--text-muted);
   font-size: 0.88rem;
 }
@@ -380,7 +394,7 @@ a {
 @media (max-width: 768px) {
   .grid-build {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
   }
 }
 
