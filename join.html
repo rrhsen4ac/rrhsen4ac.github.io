@@ -3,16 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join | RRHS En4AC</title>
-  <meta name="description" content="Join Round Rock High School's En4AC chapter. All experience levels welcome—fill out the Membership Application or apply to become an officer." />
+  <title>Join the Founding Cohort | RRHS En4AC</title>
+  <meta name="description" content="Join Round Rock High School's founding En4AC chapter. All experience levels welcome. Complete the Member Profile or submit an Officer Application." />
+  <meta property="og:title" content="Join RRHS En4AC | Founding Cohort" />
+  <meta property="og:description" content="Be part of the inaugural Round Rock High School En4AC cohort. Complete the Member Profile or apply for a founding officer role." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rrhsen4ac.github.io/join.html" />
+  <meta property="og:image" content="https://rrhsen4ac.github.io/assets/rrhs_en4ac_banner.jpeg" />
   <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="site-bg" aria-hidden="true"></div>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="container nav-inner">
@@ -25,12 +30,12 @@
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
           <line x1="4" y1="17" x2="20" y2="17"></line>
         </svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -40,88 +45,107 @@
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="join.html" class="active" aria-current="page">Join</a>
-        <a href="partners.html">Contact Us</a>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          Apply Now!
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
+        <a href="partners.html" class="nav-cta">Partner With Us</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero">
-      <div class="container">
-        <p class="eyebrow-meta">STUDENT ONBOARDING</p>
-        <h1>Build Real Things for Real Neighbors.</h1>
-        <p class="page-lead">
-          All Round Rock High School students are welcome—whether you have never written a line of code, love 3D printing and CAD, or are ready to lead a nonprofit project team.
-        </p>
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">Student Onboarding &middot; Founding Cohort</p>
+          <h1>Build Real Projects From Day One.</h1>
+          <p class="page-lead">
+            Students applying right now form the founding Round Rock High School chapter of En4AC. Whether you have never coded before or already ship hardware and software projects, there is a place on a build team for you.
+          </p>
+        </div>
+
+        <aside class="status-card" aria-label="Meeting and chapter logistics">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Founding Cohort Open
+          </div>
+          <dl class="status-list">
+            <div>
+              <dt>Eligibility</dt>
+              <dd>RRHS Grades 9 to 12</dd>
+            </div>
+            <div>
+              <dt>Prior Experience</dt>
+              <dd>Not Required</dd>
+            </div>
+            <div>
+              <dt>Interest Meeting</dt>
+              <dd>TBA via Member Profile</dd>
+            </div>
+            <div>
+              <dt>Chapter Founder</dt>
+              <dd>Savir Anand</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
 
-    <!-- Asymmetric Two-Track Layout -->
-    <section class="section">
+    <!-- Two Tracks: Member Profile & Officer Application -->
+    <section class="section" id="leadership">
       <div class="container">
-        <div class="tracks-layout">
-          <!-- Primary Track: Membership Application -->
-          <article class="track-primary reveal">
-            <div class="track-header">
-              <span class="mono-label">TRACK 01 &bull; START HERE</span>
-              <span class="time-note">~3–4 min form</span>
+        <div class="join-grid">
+          <article class="join-card join-card-featured reveal">
+            <div class="join-card-top">
+              <span class="badge badge-maroon">Start Here &middot; All Students</span>
+              <span class="badge badge-neutral">Takes 3 to 4 minutes</span>
             </div>
-            <h2>Membership Application</h2>
-            <p class="track-desc">
-              Every student starts with the Membership Application. Tell us what you have tried, what skills you want to pick up this year, and which project areas interest you so officers can match you with a build pod.
+            <h2>Member Profile</h2>
+            <p>
+              Every student starts with the Member Profile. Share what you have tried, what you want to learn, and which roles sound interesting so we can place you in an inaugural project pod and send you our first meeting details.
             </p>
             <ul class="check-list">
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Open to grades 9–12, zero prerequisites required</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Join our founding cohort and help shape RRHS En4AC from the ground up</span>
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Choose from Software, Hardware/CAD, Web/Design, or Outreach</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Choose from Software, Hardware and CAD, Design, or Outreach tracks</span>
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Pitch your own nonprofit or community engineering idea</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Pitch a local nonprofit partner or community engineering idea</span>
               </li>
             </ul>
             <a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Fill Out the Membership Application
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              Fill Out Member Profile
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
             </a>
           </article>
 
-          <!-- Secondary Track: Officer Application -->
-          <aside class="track-leadership reveal">
-            <div class="track-header">
-              <span class="mono-label">TRACK 02 &bull; LEADERSHIP</span>
+          <aside class="join-card reveal">
+            <div class="join-card-top">
+              <span class="badge badge-gold">Founding Officer Seats</span>
+              <span class="badge badge-neutral">Takes 10 to 15 minutes</span>
             </div>
             <h2>Officer Application</h2>
-            <p class="track-desc">
-              Ready to coordinate projects, mentor newer members, or lead Central Texas nonprofit outreach? Apply to help steer the RRHS En4AC chapter.
+            <p>
+              Step into founding leadership alongside Chapter Founder Savir Anand and En4AC Co-Founder Manit Kalra. Officers run project pods, mentor beginners, and coordinate with Central Texas nonprofits.
             </p>
-            <dl class="role-brief">
-              <div>
-                <dt>Project Leads</dt>
-                <dd>Scope deliverables, unblock teammates, and run weekly sprint check-ins.</dd>
+            <div class="role-list">
+              <div class="role-item">
+                <strong>Project Managers &amp; Tech Leads</strong>
+                <span>Scope deliverables, guide sprint progress, and support teammates on code, CAD, or hardware.</span>
               </div>
-              <div>
-                <dt>Outreach &amp; Ops</dt>
-                <dd>Coordinate partner calls, manage club logistics, and document impact.</dd>
+              <div class="role-item">
+                <strong>Research &amp; Outreach Leaders</strong>
+                <span>Connect with local nonprofits, document completed builds, and organize chapter events.</span>
               </div>
-            </dl>
+            </div>
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbQFPYLOzvBF_XZDPJc3x3jepThi-WCD6zPeibc2m7MfDJuA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              Apply to Be an Officer
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              Submit Officer Application
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
               </svg>
@@ -131,32 +155,61 @@
       </div>
     </section>
 
-    <!-- What to Expect -->
-    <section class="section section-tinted">
+    <!-- Student FAQ Accordion -->
+    <section class="section section-tint">
       <div class="container">
-        <div class="section-split-head reveal">
-          <div>
-            <span class="mono-label">WHAT TO EXPECT</span>
-            <h2>How the Club Runs</h2>
-          </div>
-          <p class="section-desc">Designed to fit alongside AP classes, sports, and rehearsals while still shipping meaningful work.</p>
+        <div class="section-head-narrow reveal">
+          <p class="eyebrow">Common Questions</p>
+          <h2>What New Members Ask</h2>
         </div>
 
-        <div class="expect-grid">
-          <div class="expect-item reveal">
-            <span class="mono-index">01</span>
-            <h3>Beginner-Friendly Pairing</h3>
-            <p>New members pair directly with experienced students on real tasks—learning Git, CAD, or graphic design by building rather than sitting through lectures.</p>
+        <div class="faq-list">
+          <div class="faq-item is-open reveal">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Do I need prior coding or engineering experience?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              No. The Member Profile asks what you have tried and what you want to learn so we can pair beginners with experienced leads on real tasks. You learn by building alongside a small team.
+            </div>
           </div>
-          <div class="expect-item reveal">
-            <span class="mono-index">02</span>
-            <h3>Small Project Pods</h3>
-            <p>Instead of one crowded room, members work in focused 3–6 person pods assigned to a single nonprofit partner and deliverable.</p>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>When and where does RRHS En4AC meet?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              Our first interest meeting date and room number at Round Rock High School will be announced soon. Everyone who completes the Member Profile receives the room, time, and faculty sponsor info by email first.
+            </div>
           </div>
-          <div class="expect-item reveal">
-            <span class="mono-index">03</span>
-            <h3>Meeting Schedule</h3>
-            <p>Regular RRHS chapter meeting times and room details are shared directly with everyone who completes the Membership Application form.</p>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How much time does a project pod take each week?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              Most general members spend 1 to 2 hours per week including meetings and build tasks. Officers typically commit 2 to 4 hours per week. Schedules are built to work around AP classes, sports, and fine arts.
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Should I fill out the Member Profile if I am applying to be an officer?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel">
+              Yes. Fill out the Member Profile first so your skills and interests are in our chapter roster, then submit the Officer Application right after.
+            </div>
           </div>
         </div>
       </div>
@@ -164,20 +217,49 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="footer-logo" />
-        <div>
-          <p class="footer-title">RRHS En4AC</p>
-          <p class="footer-copy">&copy; 2026 RRHS En4AC — Enrichment For A Cause</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand">
+            <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="brand-logo" />
+            <span class="brand-text">
+              <strong>RRHS En4AC</strong>
+              <span>Enrichment For A Cause</span>
+            </span>
+          </a>
+          <p>Round Rock High School student engineers and designers building free technical tools for Central Texas nonprofits.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects &amp; Workflow</a></li>
+            <li><a href="join.html">Join the Chapter</a></li>
+            <li><a href="partners.html">Nonprofit Partners</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Student Forms</h3>
+          <ul>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Member Profile</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdbQFPYLOzvBF_XZDPJc3x3jepThi-WCD6zPeibc2m7MfDJuA/viewform" target="_blank" rel="noopener noreferrer">Officer Application</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Network &amp; Contact</h3>
+          <ul>
+            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">Main En4AC Network (en4ac.org)</a></li>
+            <li><a href="mailto:rrhs.en4ac@gmail.com">rrhs.en4ac@gmail.com</a></li>
+          </ul>
         </div>
       </div>
 
-      <div class="footer-links">
-        <a href="projects.html">Projects</a>
-        <a href="join.html">Join</a>
-        <a href="partners.html">Contact Us</a>
-        <a href="mailto:rrhs.en4ac@gmail.com" class="footer-email">rrhs.en4ac@gmail.com</a>
+      <div class="footer-bottom">
+        <p>&copy; 2026 RRHS En4AC. Part of Enrichment For A Cause.</p>
+        <p>Round Rock, Texas</p>
       </div>
     </div>
   </footer>
