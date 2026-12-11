@@ -74,28 +74,31 @@ h1, h2, h3 {
   color: var(--text-primary);
 }
 
-/* Intentional Architectural Background System */
 .site-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--bg-canvas);
+  background-color: #090a0d;
   background-image:
-    radial-gradient(ellipse 75% 48% at 50% -6%, rgba(107, 17, 34, 0.34), transparent 68%),
-    radial-gradient(circle at 86% 24%, rgba(217, 184, 114, 0.06), transparent 42%),
-    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
-  background-position: 0 0, 0 0, 14px 14px;
+    /* Maroon & warm gold ambient lighting matching the banner */
+    radial-gradient(ellipse 68% 54% at 14% 6%, rgba(122, 22, 43, 0.42), transparent 66%),
+    radial-gradient(ellipse 48% 42% at 88% 18%, rgba(217, 184, 114, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(107, 17, 34, 0.18), transparent 65%),
+    /* Sparse gold circuit traces aligned to the hex grooves (336x192) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='192' viewBox='0 0 336 192'%3E%3Cg fill='none' stroke='%23d9b872' stroke-opacity='0.2' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 16 L56 32 L56 64 L84 80'/%3E%3Cpath d='M196 112 L224 128 L224 160'/%3E%3C/g%3E%3Cg fill='%23d9b872' fill-opacity='0.3'%3E%3Ccircle cx='28' cy='16' r='2'/%3E%3Ccircle cx='84' cy='80' r='2'/%3E%3Ccircle cx='196' cy='112' r='2'/%3E%3Ccircle cx='224' cy='160' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Seamless pointy-top hexagonal tiles with subtle depth variation (168x96) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='96' viewBox='0 0 168 96'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon fill='%2315171e' points='0,-29.5 25.8,-14.7 25.8,14.7 0,29.5 -25.8,14.7 -25.8,-14.7'/%3E%3Cpolygon fill='%2315171e' points='168,-29.5 193.8,-14.7 193.8,14.7 168,29.5 142.2,14.7 142.2,-14.7'/%3E%3Cpolygon fill='%2315171e' points='0,66.5 25.8,81.3 25.8,110.7 0,125.5 -25.8,110.7 -25.8,81.3'/%3E%3Cpolygon fill='%2315171e' points='168,66.5 193.8,81.3 193.8,110.7 168,125.5 142.2,110.7 142.2,81.3'/%3E%3Cpolygon fill='%231b1e27' points='56,-29.5 81.8,-14.7 81.8,14.7 56,29.5 30.2,14.7 30.2,-14.7'/%3E%3Cpolygon fill='%231b1e27' points='56,66.5 81.8,81.3 81.8,110.7 56,125.5 30.2,110.7 30.2,81.3'/%3E%3Cpolygon fill='%2312141a' points='112,-29.5 137.8,-14.7 137.8,14.7 112,29.5 86.2,14.7 86.2,-14.7'/%3E%3Cpolygon fill='%2312141a' points='112,66.5 137.8,81.3 137.8,110.7 112,125.5 86.2,110.7 86.2,81.3'/%3E%3Cpolygon fill='%23191c25' points='28,18.5 53.8,33.3 53.8,62.7 28,77.5 2.2,62.7 2.2,33.3'/%3E%3Cpolygon fill='%2313151c' points='84,18.5 109.8,33.3 109.8,62.7 84,77.5 58.2,62.7 58.2,33.3'/%3E%3Cpolygon fill='%231d202b' points='140,18.5 165.8,33.3 165.8,62.7 140,77.5 114.2,62.7 114.2,33.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 100% 100%, 336px 192px, 168px 96px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 
-/* Subtle paper/film grain for tactile depth */
 .site-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgba(9, 10, 13, 0.55) 100%);
 }
 
 .container {
@@ -250,9 +253,7 @@ h1, h2, h3 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgba(11, 11, 14, 0.2) 0%, transparent 22%, rgba(11, 11, 14, 0.65) 75%, var(--bg-canvas) 100%),
-    radial-gradient(ellipse 80% 90% at 50% 45%, transparent 55%, var(--bg-canvas) 100%);
+  background: linear-gradient(to bottom, rgba(9, 10, 13, 0.15) 0%, transparent 25%, rgba(9, 10, 13, 0.25) 100%);
 }
 
 .hero-content {
@@ -378,7 +379,8 @@ button:focus-visible {
 }
 
 .section-tinted {
-  background-color: rgba(16, 16, 21, 0.78);
+  background-color: rgba(11, 12, 16, 0.62);
+  backdrop-filter: blur(2px);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
