@@ -13,12 +13,12 @@
 <body>
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#" class="brand">
+      <a href="#top" class="brand">
         <img src="assets/logo.png" alt="RRHS En4AC Logo" class="nav-logo" />
         <span>RRHS En4AC</span>
       </a>
       <nav class="nav-links">
-        <a href="#about">About</a>
+        <a href="#about">What We Do</a>
         <a href="#projects">Projects</a>
         <a href="#join">Join</a>
         <a href="#contact">Partners</a>
@@ -26,39 +26,55 @@
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <img src="assets/banner.png" alt="RRHS En4AC Banner" class="hero-banner" />
+        <div class="banner-wrap">
+          <img src="assets/banner.png" alt="RRHS En4AC Banner" class="hero-banner" />
+        </div>
+        <span class="pill">Round Rock High School Chapter</span>
         <h1>Engineering for Community Impact</h1>
         <p class="subtitle">
-          Round Rock High School's student-led engineering and tech-for-good club.
-          We build software, hardware, and creative solutions for local nonprofits—all experience levels welcome.
+          A student-led STEM and community service initiative connecting RRHS students with Central Texas nonprofits
+          to build free software, hardware, design, and assistive-tech solutions—all experience levels welcome.
         </p>
         <div class="hero-actions">
-          <a href="#join" class="btn btn-primary">Join the Club</a>
-          <a href="#projects" class="btn btn-secondary">View Projects</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Fill Out Member Profile
+          </a>
+          <a href="#projects" class="btn btn-secondary">Explore Our Work</a>
         </div>
       </div>
     </section>
 
-    <!-- About / Meeting Info -->
+    <!-- Capabilities / What We Do -->
     <section id="about" class="section">
       <div class="container">
-        <h2>What We Do</h2>
-        <div class="grid-3">
+        <div class="section-header">
+          <h2>What We Build</h2>
+          <p class="section-intro">Student teams collaborate directly with nonprofit staff to deliver sustainable, customized tools at no cost.</p>
+        </div>
+        <div class="grid-4">
           <div class="card">
-            <h3>Build Real Projects</h3>
-            <p>Work on coding, circuits, CAD, 3D printing, and design alongside teammates who want to learn and ship real tools.</p>
+            <span class="card-icon">&lt;/&gt;</span>
+            <h3>Software & Data</h3>
+            <p>Custom web apps, donor and volunteer databases, inventory trackers, and interactive impact dashboards.</p>
           </div>
           <div class="card">
-            <h3>Partner with Nonprofits</h3>
-            <p>Collaborate directly with local organizations to solve real community challenges using engineering and technology.</p>
+            <span class="card-icon">⚙</span>
+            <h3>Hardware & CAD</h3>
+            <p>3D printing, circuits, low-cost environmental sensors, and customized ergonomic assistive devices.</p>
           </div>
           <div class="card">
-            <h3>Meeting Info</h3>
-            <p><strong>When:</strong> TBD (Update Day & Time)<br /><strong>Where:</strong> Room TBD<br /><strong>Who:</strong> All RRHS students</p>
+            <span class="card-icon">✦</span>
+            <h3>Web & Design</h3>
+            <p>Website redesigns, promotional graphics, sponsorship packets, and beginner-friendly digital tutorials.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">◈</span>
+            <h3>STEM Outreach</h3>
+            <p>Hands-on youth STEM workshops, CAD/coding tutorials, and student volunteers for community tech events.</p>
           </div>
         </div>
       </div>
@@ -67,22 +83,25 @@
     <!-- Projects Section -->
     <section id="projects" class="section section-alt">
       <div class="container">
-        <h2>Current & Planned Projects</h2>
+        <div class="section-header">
+          <h2>Featured & Active Projects</h2>
+          <p class="section-intro">Real engineering work built by RRHS students for Central Texas organizations.</p>
+        </div>
         <div class="grid-3">
           <div class="card">
-            <span class="tag">Software</span>
-            <h3>Club Website</h3>
-            <p>Designing and maintaining our open-source club site on GitHub Pages so members can practice real web development.</p>
+            <span class="tag">Active • Hardware & Code</span>
+            <h3>Water Pollution Coding Kit</h3>
+            <p>Developing a low-cost, student-built coding and sensor kit designed to help measure and monitor local water pollution.</p>
           </div>
           <div class="card">
-            <span class="tag">Hardware / CAD</span>
-            <h3>Assistive Tech Prototype</h3>
-            <p>Planning custom 3D-printed and electronics-based assistive devices for local community partners.</p>
+            <span class="tag">Active • Web Dev</span>
+            <h3>RRHS En4AC Platform</h3>
+            <p>Building and maintaining our open-source chapter website on GitHub Pages so members can practice real-world web development.</p>
           </div>
           <div class="card">
-            <span class="tag">Your Idea Here</span>
-            <h3>Pitch a Project</h3>
-            <p>Have a nonprofit partner or engineering idea? Submit it in our Member Profile form to kick off a new team.</p>
+            <span class="tag">Open • Community</span>
+            <h3>Pitch a Nonprofit Project</h3>
+            <p>Have an idea for a local organization, assistive tool, or software project? Share it in your Member Profile to start a team.</p>
           </div>
         </div>
       </div>
@@ -91,18 +110,26 @@
     <!-- Join & Apply Section -->
     <section id="join" class="section">
       <div class="container">
-        <h2>Get Involved</h2>
-        <p class="section-intro">Fill out our Member Profile to get matched with a project team, or apply to help lead the club as an officer.</p>
+        <div class="section-header">
+          <h2>Get Involved</h2>
+          <p class="section-intro">Whether you're brand new to STEM or ready to lead a project team, there's a spot for you.</p>
+        </div>
         <div class="grid-2">
-          <div class="card">
+          <div class="card card-highlight">
+            <span class="tag">3–4 Minutes</span>
             <h3>Member Profile</h3>
-            <p>Tell us what you've tried, what you want to learn, and which roles interest you. Takes 3–4 minutes.</p>
-            <a href="#" target="_blank" class="btn btn-primary">Open Member Profile</a>
+            <p>Tell us what you've tried, what you'd like to learn, and which project roles interest you so officers can match you to a team.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open Member Profile →
+            </a>
           </div>
           <div class="card">
+            <span class="tag">Leadership</span>
             <h3>Officer Application</h3>
-            <p>Interested in guiding projects, mentoring members, or managing nonprofit outreach? Apply for an officer role.</p>
-            <a href="#" target="_blank" class="btn btn-secondary">Apply to Be an Officer</a>
+            <p>Interested in guiding project teams, mentoring members, or managing nonprofit outreach? Apply to join the RRHS En4AC officer team.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdbQFPYLOzvBF_XZDPJc3x3jepThi-WCD6zPeibc2m7MfDJuA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Apply to Be an Officer →
+            </a>
           </div>
         </div>
       </div>
@@ -111,17 +138,44 @@
     <!-- Nonprofit Partners / Contact -->
     <section id="contact" class="section section-alt">
       <div class="container contact-box">
+        <span class="pill">Pro Bono Student Projects</span>
         <h2>Partner With RRHS En4AC</h2>
-        <p>Are you a local nonprofit or community organization with a technical, design, or engineering challenge? We'd love to help.</p>
-        <a href="mailto:rrhs.en4ac@gmail.com" class="btn btn-primary">Contact Us</a>
+        <p>
+          Are you a Central Texas nonprofit or community organization with a technical, design, or engineering challenge?
+          Reach out to schedule a brief intro call.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:rrhs.en4ac@gmail.com?subject=RRHS%20En4AC%20Partnership%20Inquiry" class="btn btn-primary">
+            Email Us
+          </a>
+          <button type="button" id="copyEmailBtn" class="btn btn-secondary" onclick="copyEmail()">
+            Copy rrhs.en4ac@gmail.com
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 RRHS En4AC — Enrichment For A Cause. Built by students on GitHub Pages.</p>
+    <div class="container footer-content">
+      <p>© 2026 RRHS En4AC — Enrichment For A Cause.</p>
+      <p>Contact: <a href="mailto:rrhs.en4ac@gmail.com" class="footer-link">rrhs.en4ac@gmail.com</a></p>
     </div>
   </footer>
+
+  <script>
+    function copyEmail() {
+      const email = 'rrhs.en4ac@gmail.com';
+      const btn = document.getElementById('copyEmailBtn');
+      navigator.clipboard.writeText(email).then(() => {
+        btn.textContent = 'Copied to Clipboard ✓';
+        btn.classList.add('btn-copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy rrhs.en4ac@gmail.com';
+          btn.classList.remove('btn-copied');
+        }, 2500);
+      });
+    }
+  </script>
 </body>
 </html>
