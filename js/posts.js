@@ -9,7 +9,7 @@ window.RRHS_POSTS = [
     body: [
       'Over the past few weeks, our team put together a list of nonprofits around Round Rock, Cedar Park, and Austin and started sending out emails introducing our new chapter. As of today, we have contacted over 100 organizations.',
       'A few of them have already replied, and we are starting to talk through what kinds of projects could actually help them out. Some groups need website updates or simple tools to organize volunteers, while others are interested in workshops or small hardware builds.',
-      'Nothing is locked in just yet, but it feels good to see real responses come in. Once we finalize our first few projects, we will post them here and on the Projects page.'
+      'Once we finalize our first few projects, we will post them here and on the Projects page.'
     ],
     highlights: [
       'Over 100 Central Texas nonprofits contacted so far',
