@@ -1640,6 +1640,8 @@ h1, h2, h3, h4 {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
 /* =========================================================
    MOBILE MENU WINDOW, ANIMATIONS, HAPTICS & HERO SPACING
    ========================================================= */
@@ -1969,4 +1971,44 @@ body.menu-open {
     transition: none !important;
   }
 }
+
+/* Blog Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-btn,
+[data-blog-filter] {
+  cursor: pointer;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn:hover,
+[data-blog-filter]:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.filter-btn.is-active,
+[data-blog-filter].is-active,
+[data-blog-filter][aria-pressed="true"] {
+  background: #A61C34;
+  border-color: #D43652;
+  color: #FFFFFF;
+}
+
+.filter-btn.is-active:hover,
+[data-blog-filter].is-active:hover {
+  background: #BC223D;
 }

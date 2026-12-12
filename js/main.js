@@ -169,9 +169,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const showToast = (message) => {
     if (!toast) return;
     toast.textContent = message;
-    toast.classList.add('show');
+    toast.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+  };
+
+  const fallbackCopy = (text) => {
+    const tempInput = document.createElement('textarea');
+    tempInput.value = text;
+    tempInput.setAttribute('readonly', '');
+    tempInput.style.position = 'absolute';
+    tempInput.style.left = '-9999px';
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    tempInput.remove();
   };
 
   copyButtons.forEach((btn) => {
@@ -182,12 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         await navigator.clipboard.writeText(email);
       } catch {
-        const tempInput = document.createElement('input');
-        tempInput.value = email;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        tempInput.remove();
+        fallbackCopy(email);
       }
 
       triggerHaptic('success');
@@ -203,27 +210,252 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================
-  // 4. Subtle Scroll Reveal
+  // 4. Filterable Capability Rows (projects.html) & FAQ Accordions
+  // =========================================================
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  const trackRows = document.querySelectorAll('[data-track]');
+
+  if (filterButtons.length > 0 && trackRows.length > 0) {
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.getAttribute('data-filter');
+
+        filterButtons.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        trackRows.forEach((row) => {
+          const track = row.getAttribute('data-track');
+          row.classList.toggle('is-hidden', selected !== 'all' && track !== selected);
+        });
+      });
+    });
+  }
+
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      if (item) {
+        item.classList.toggle('is-open', !expanded);
+      }
+    });
+  });
+
+  // =========================================================
+  // 5. Subtle Scroll Reveal
   // =========================================================
   const revealEls = document.querySelectorAll('.reveal');
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
-    return;
+  } else {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
   }
 
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+  // =========================================================
+  // 6. Blog feed renderer, category filter, and direct-link sharing
+  // =========================================================
+  const blogFeed = document.getElementById('blog-feed');
+
+  if (blogFeed && Array.isArray(window.RRHS_POSTS)) {
+    const posts = window.RRHS_POSTS;
+    const countEl = document.getElementById('blog-count');
+    const latestEl = document.getElementById('blog-latest');
+    const blogFilterBtns = Array.from(
+      document.querySelectorAll('[data-blog-filter], .filter-bar .filter-btn')
+    );
+    const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+
+    if (countEl) countEl.textContent = String(posts.length);
+    if (latestEl && posts.length > 0) latestEl.textContent = posts[0].date;
+
+    function getButtonCategory(button) {
+      const attr =
+        button.getAttribute('data-blog-filter') ||
+        button.getAttribute('data-filter') ||
+        button.textContent.trim();
+      return attr.toLowerCase() === 'all updates' ? 'all' : attr.trim();
+    }
+
+    function buildPostElement(post, index) {
+      const article = document.createElement('article');
+      article.className = 'blog-entry';
+      article.id = post.id;
+
+      const shouldExpand = initialHash ? post.id === initialHash : index === 0;
+      if (shouldExpand) article.classList.add('is-expanded');
+      if (initialHash && post.id === initialHash) article.classList.add('is-highlighted');
+
+      const meta = document.createElement('div');
+      meta.className = 'blog-meta';
+
+      const dateEl = document.createElement('time');
+      dateEl.className = 'blog-date';
+      dateEl.textContent = post.date;
+
+      const tagEl = document.createElement('span');
+      tagEl.className = 'tag tag-gold';
+      tagEl.textContent = post.category;
+
+      meta.appendChild(dateEl);
+      meta.appendChild(tagEl);
+
+      if (post.author) {
+        const authorEl = document.createElement('span');
+        authorEl.className = 'blog-author';
+        authorEl.textContent = 'By ' + post.author;
+        meta.appendChild(authorEl);
+      }
+
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'blog-body';
+
+      const titleEl = document.createElement('h2');
+      titleEl.textContent = post.title;
+
+      const summaryEl = document.createElement('p');
+      summaryEl.className = 'blog-summary';
+      summaryEl.textContent = post.summary;
+
+      bodyWrap.appendChild(titleEl);
+      bodyWrap.appendChild(summaryEl);
+
+      const details = document.createElement('div');
+      details.className = 'blog-details';
+
+      if (Array.isArray(post.body)) {
+        post.body.forEach((paragraph) => {
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          details.appendChild(p);
+        });
+      }
+
+      if (Array.isArray(post.highlights) && post.highlights.length > 0) {
+        const ul = document.createElement('ul');
+        ul.className = 'blog-highlights';
+        post.highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        details.appendChild(ul);
+      }
+
+      if (post.image) {
+        const figure = document.createElement('figure');
+        figure.className = 'blog-media';
+        const img = document.createElement('img');
+        img.src = post.image;
+        img.alt = post.imageAlt || post.title;
+        img.loading = 'lazy';
+        figure.appendChild(img);
+        details.appendChild(figure);
+      }
+
+      bodyWrap.appendChild(details);
+
+      const actions = document.createElement('div');
+      actions.className = 'blog-actions';
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'blog-toggle';
+      toggleBtn.setAttribute('aria-expanded', String(shouldExpand));
+      toggleBtn.textContent = shouldExpand ? 'Collapse update' : 'Read full update';
+
+      toggleBtn.addEventListener('click', () => {
+        const expanded = article.classList.toggle('is-expanded');
+        toggleBtn.setAttribute('aria-expanded', String(expanded));
+        toggleBtn.textContent = expanded ? 'Collapse update' : 'Read full update';
+      });
+
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'blog-share';
+      shareBtn.textContent = 'Copy link';
+
+      shareBtn.addEventListener('click', () => {
+        const url = window.location.origin + window.location.pathname + '#' + post.id;
+        const notify = () => {
+          if (typeof showToast === 'function') showToast('Update link copied');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(notify).catch(() => {
+            if (typeof fallbackCopy === 'function') fallbackCopy(url);
+            notify();
+          });
+        } else {
+          if (typeof fallbackCopy === 'function') fallbackCopy(url);
+          notify();
         }
       });
-    },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-  );
 
-  revealEls.forEach((el) => observer.observe(el));
+      actions.appendChild(toggleBtn);
+      actions.appendChild(shareBtn);
+      bodyWrap.appendChild(actions);
+
+      article.appendChild(meta);
+      article.appendChild(bodyWrap);
+      return article;
+    }
+
+    function renderPosts(category) {
+      blogFeed.innerHTML = '';
+      const normalized = category.toLowerCase();
+      const filtered = normalized === 'all'
+        ? posts
+        : posts.filter((post) => (post.category || '').trim().toLowerCase() === normalized);
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'blog-empty';
+        empty.textContent = 'There is nothing here yet.';
+        blogFeed.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((post, index) => {
+        blogFeed.appendChild(buildPostElement(post, index));
+      });
+    }
+
+    blogFilterBtns.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = getButtonCategory(button);
+        blogFilterBtns.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderPosts(selected);
+      });
+    });
+
+    renderPosts('all');
+
+    if (initialHash) {
+      const target = document.getElementById(initialHash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
 });
