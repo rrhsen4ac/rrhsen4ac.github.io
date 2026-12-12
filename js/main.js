@@ -1,4 +1,46 @@
+(() => {
+  const { protocol, pathname, search, hash } = window.location;
+  if (protocol !== 'http:' && protocol !== 'https:') return;
+
+  const cleanRoutes = {
+    '/': '/home',
+    '/index': '/home',
+    '/index.html': '/home',
+    '/home.html': '/home',
+    '/projects.html': '/projects',
+    '/blog.html': '/blog',
+    '/join.html': '/join',
+    '/partners.html': '/partners',
+  };
+
+  const cleanPath = cleanRoutes[pathname];
+  if (cleanPath && window.history && typeof window.history.replaceState === 'function') {
+    window.history.replaceState(null, '', cleanPath + search + hash);
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Rewrite internal .html links to clean paths on deployed HTTP(S) hosts (e.g. GitHub Pages)
+  const { protocol, hostname } = window.location;
+  if ((protocol === 'http:' || protocol === 'https:') && hostname !== 'localhost' && hostname !== '127.0.0.1') {
+    const linkMap = {
+      'index.html': '/',
+      'projects.html': '/projects',
+      'blog.html': '/blog',
+      'join.html': '/join',
+      'partners.html': '/partners',
+    };
+
+    document.querySelectorAll('a[href]').forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) return;
+      const [filePart, hashPart] = href.split('#');
+      if (Object.prototype.hasOwnProperty.call(linkMap, filePart)) {
+        anchor.setAttribute('href', linkMap[filePart] + (hashPart ? '#' + hashPart : ''));
+      }
+    });
+  }
+
   // =========================================================
   // 1. Cross-Platform Haptics Engine (Android + iOS Safari + Visual Press)
   // =========================================================
