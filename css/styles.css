@@ -281,6 +281,13 @@ h1, h2, h3, h4 {
   width: 100%;
 }
 
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.58;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .inline-link {
   color: var(--gold);
   text-decoration: underline;
@@ -1569,15 +1576,7 @@ h1, h2, h3, h4 {
   }
 
   .hero {
-      padding: 10px 0 54px;
-    }
-
-  .hero-ambient {
-    height: 340px;
-  }
-
-  .hero::after {
-    height: 380px;
+    padding: 8px 0 54px;
   }
 
   .hero-banner-wrap {
@@ -1686,7 +1685,7 @@ body.menu-open {
     min-height: 0 !important;
     height: auto !important;
     margin-top: 0 !important;
-    padding-top: 16px !important;
+    padding-top: 8px !important;
     padding-bottom: 36px !important;
     justify-content: flex-start !important;
     align-items: flex-start !important;
