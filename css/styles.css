@@ -1640,7 +1640,12 @@ h1, h2, h3, h4 {
     flex-direction: column;
     align-items: flex-start;
   }
-  a,
+/* =========================================================
+   MOBILE MENU WINDOW, ANIMATIONS, HAPTICS & HERO SPACING
+   ========================================================= */
+
+/* Universal tactile press feedback for interactive elements */
+a,
 button,
 .btn,
 .nav-toggle {
@@ -1665,7 +1670,48 @@ body.menu-open {
 }
 
 @media (max-width: 860px) {
-  /* Prevent header backdrop-filter / overflow from trapping the fixed drawer */
+  /* ---- 1. Remove large empty top space on mobile home screen ---- */
+  main,
+  .site-main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .hero,
+  .hero-section,
+  .home-hero,
+  main > section:first-of-type {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-top: 0 !important;
+    padding-top: 16px !important;
+    padding-bottom: 36px !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    background-position: center top !important;
+  }
+
+  .hero-banner,
+  .hero-media,
+  .hero-visual,
+  .hero-bg,
+  .hero-image,
+  .banner-wrap {
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    background-position: center top !important;
+  }
+
+  .hero-banner img,
+  .hero-media img,
+  .hero-bg img,
+  .hero-image img {
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  /* ---- 2. Keep original dark header color without clipping the menu ---- */
   header,
   .site-header {
     position: sticky;
@@ -1682,7 +1728,8 @@ body.menu-open {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(16, 10, 13, 0.88);
+    background: var(--bg, rgba(11, 12, 16, 0.88));
+    opacity: 0.94;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     z-index: -1;
@@ -1695,34 +1742,34 @@ body.menu-open {
     transform: none !important;
   }
 
-  /* Hamburger Toggle Button (stays above the open drawer as an X) */
+  /* ---- 3. Compact Hamburger Toggle (matches site theme) ---- */
   .nav-toggle {
     position: relative;
     z-index: 1002 !important;
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     padding: 0;
-    border-radius: 12px;
-    border: 1px solid rgba(229, 184, 75, 0.35);
-    background: rgba(110, 20, 35, 0.35);
-    color: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+    background: var(--surface, rgba(255, 255, 255, 0.04));
+    color: var(--text, #f4f4f6);
     cursor: pointer;
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
   }
 
   .nav-toggle[aria-expanded="true"] {
-    background: rgba(229, 184, 75, 0.18);
-    border-color: rgba(229, 184, 75, 0.75);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gold, #d9b872);
   }
 
-  /* 3-bar to X morphing icon */
+  /* Animated 3-bar to X icon */
   .hamburger-lines {
     position: relative;
-    width: 24px;
-    height: 18px;
+    width: 20px;
+    height: 14px;
     display: block;
   }
 
@@ -1730,25 +1777,25 @@ body.menu-open {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 2.5px;
+    height: 2px;
     border-radius: 999px;
-    background: #f8f4f0;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.2s ease,
-                top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 0.25s ease;
+    background: var(--text, #f4f4f6);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.18s ease,
+                top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.22s ease;
   }
 
   .hamburger-lines span:nth-child(1) { top: 0; }
-  .hamburger-lines span:nth-child(2) { top: 7.5px; }
-  .hamburger-lines span:nth-child(3) { top: 15px; }
+  .hamburger-lines span:nth-child(2) { top: 6px; }
+  .hamburger-lines span:nth-child(3) { top: 12px; }
 
   .nav-toggle[aria-expanded="true"] .hamburger-lines span {
-    background: var(--gold, #e5b84b);
+    background: var(--gold, #d9b872);
   }
 
   .nav-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
-    top: 7.5px;
+    top: 6px;
     transform: rotate(45deg);
   }
 
@@ -1758,23 +1805,23 @@ body.menu-open {
   }
 
   .nav-toggle[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
-    top: 7.5px;
+    top: 6px;
     transform: rotate(-45deg);
   }
 
-  /* Dimmed blurred backdrop behind the menu window */
+  /* ---- 4. Soft Dimmed Backdrop ---- */
   .nav-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(8, 5, 7, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(5, 6, 9, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.35s ease, visibility 0.35s ease;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
   }
 
   .nav-backdrop.is-open {
@@ -1783,12 +1830,12 @@ body.menu-open {
     pointer-events: auto;
   }
 
-  /* Large Full-Height Animated Menu Window */
+  /* ---- 5. Compact Floating Animated Menu Window (Original Site Colors) ---- */
   #primary-nav {
     position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
+    top: calc(74px + env(safe-area-inset-top)) !important;
+    right: 14px !important;
+    bottom: auto !important;
     left: auto !important;
     z-index: 1001 !important;
 
@@ -1796,31 +1843,33 @@ body.menu-open {
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    gap: 14px !important;
+    gap: 8px !important;
 
-    width: min(90vw, 400px) !important;
-    max-width: 100vw !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
+    width: min(68vw, 255px) !important;
+    max-width: calc(100vw - 28px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
 
-    padding: calc(92px + env(safe-area-inset-top)) 22px calc(32px + env(safe-area-inset-bottom)) !important;
+    padding: 14px !important;
     margin: 0 !important;
     list-style: none !important;
+    border-radius: 16px !important;
 
-    background: linear-gradient(165deg, rgba(32, 14, 20, 0.98) 0%, rgba(14, 9, 12, 0.99) 100%) !important;
-    border-left: 1px solid rgba(229, 184, 75, 0.3) !important;
-    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65) !important;
+    background: rgba(16, 18, 24, 0.96) !important;
+    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14)) !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6) !important;
 
     /* Closed animation state */
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate3d(100%, 0, 0) scale(0.98);
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.28s ease,
-                visibility 0.42s ease;
+    transform-origin: top right;
+    transform: translate3d(16px, -10px, 0) scale(0.95);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.24s ease,
+                visibility 0.34s ease;
   }
 
   /* Open animation state */
@@ -1831,20 +1880,17 @@ body.menu-open {
     transform: translate3d(0, 0, 0) scale(1) !important;
   }
 
-  /* Optional Menu Title Header injected by JS */
   .mobile-menu-label {
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold, #e5b84b);
-    opacity: 0.85;
-    padding: 0 6px 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 4px;
+    color: var(--text-muted, #8a919e);
+    padding: 2px 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    margin-bottom: 2px;
   }
 
-  /* Make list wrappers full width if #primary-nav is a <ul> */
   #primary-nav li {
     width: 100%;
     margin: 0;
@@ -1852,34 +1898,35 @@ body.menu-open {
     list-style: none;
   }
 
-  /* Large, high-visibility menu list items */
+  /* Smaller, tighter nav buttons matching the website palette */
   #primary-nav a {
     position: relative;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     width: 100% !important;
-    min-height: 62px !important;
-    padding: 16px 20px !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
 
-    font-size: 1.35rem !important;
-    font-weight: 600 !important;
+    font-size: 0.98rem !important;
+    font-weight: 500 !important;
     line-height: 1.2 !important;
-    color: #f8f4f0 !important;
+    color: var(--text, #f4f4f6) !important;
     text-decoration: none !important;
 
-    background: rgba(255, 255, 255, 0.045) !important;
-    border: 1px solid rgba(255, 255, 255, 0.09) !important;
-    border-radius: 16px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important;
+    border-radius: 10px !important;
 
     /* Staggered slide-in prep */
     opacity: 0;
-    transform: translate3d(24px, 0, 0);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.3s ease,
-                background-color 0.2s ease,
-                border-color 0.2s ease;
-    transition-delay: calc(var(--item-index, 0) * 55ms);
+    transform: translate3d(12px, 0, 0);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.24s ease,
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease;
+    transition-delay: calc(var(--item-index, 0) * 40ms);
   }
 
   #primary-nav.is-open a {
@@ -1887,27 +1934,29 @@ body.menu-open {
     transform: translate3d(0, 0, 0);
   }
 
-  /* Subtle right arrow on each link */
   #primary-nav a::after {
     content: "›";
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     line-height: 1;
-    color: rgba(229, 184, 75, 0.75);
-    transition: transform 0.2s ease;
+    color: var(--text-muted, #8a919e);
+    transition: transform 0.18s ease, color 0.18s ease;
   }
 
   #primary-nav a:active,
   #primary-nav a:hover,
   #primary-nav a.active,
   #primary-nav a[aria-current="page"] {
-    background: rgba(110, 20, 35, 0.48) !important;
-    border-color: rgba(229, 184, 75, 0.65) !important;
-    color: #ffffff !important;
+    background: rgba(217, 184, 114, 0.12) !important;
+    border-color: rgba(217, 184, 114, 0.45) !important;
+    color: var(--gold, #e5c67b) !important;
   }
 
   #primary-nav a:active::after,
-  #primary-nav a:hover::after {
-    transform: translateX(4px);
+  #primary-nav a:hover::after,
+  #primary-nav a.active::after,
+  #primary-nav a[aria-current="page"]::after {
+    color: var(--gold, #e5c67b);
+    transform: translateX(3px);
   }
 }
 
