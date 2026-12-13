@@ -741,7 +741,8 @@ h1, h2, h3, h4 {
   padding: 1.5px;
   border-radius: inherit;
   background: linear-gradient(135deg, #E84A69 0%, #8E1A30 50%, #D43652 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(to bottom, #fff, #fff) content-box, linear-gradient(to bottom, #fff, #fff);
+  mask: linear-gradient(to bottom, #fff, #fff) content-box, linear-gradient(to bottom, #fff, #fff);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0;
