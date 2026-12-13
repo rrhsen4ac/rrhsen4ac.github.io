@@ -22,16 +22,22 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Rewrite internal .html links to clean paths on deployed HTTP(S) hosts (e.g. GitHub Pages)
   const { protocol, hostname } = window.location;
-  if ((protocol === 'http:' || protocol === 'https:') && hostname !== 'localhost' && hostname !== '127.0.0.1') {
-    const linkMap = {
-      'index.html': '/',
-      'projects.html': '/projects',
-      'blog.html': '/blog',
-      'join.html': '/join',
-      'partners.html': '/partners',
-    };
+  const shouldRewriteLinks =
+    (protocol === 'http:' || protocol === 'https:') &&
+    hostname !== 'localhost' &&
+    hostname !== '127.0.0.1';
 
-    document.querySelectorAll('a[href]').forEach((anchor) => {
+  const linkMap = {
+    'index.html': '/',
+    'projects.html': '/projects',
+    'blog.html': '/blog',
+    'join.html': '/join',
+    'partners.html': '/partners',
+  };
+
+  const rewriteInternalLinks = (root = document) => {
+    if (!shouldRewriteLinks || !root) return;
+    root.querySelectorAll('a[href]').forEach((anchor) => {
       const href = anchor.getAttribute('href');
       if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) return;
       const [filePart, hashPart] = href.split('#');
@@ -39,7 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.setAttribute('href', linkMap[filePart] + (hashPart ? '#' + hashPart : ''));
       }
     });
-  }
+  };
+
+  rewriteInternalLinks(document);
 
   // =========================================================
   // 1. Cross-Platform Haptics Engine (Android + iOS Safari + Visual Press)
@@ -512,6 +520,8 @@ document.addEventListener('DOMContentLoaded', () => {
       filtered.forEach((post, index) => {
         blogFeed.appendChild(buildPostElement(post, index));
       });
+
+      rewriteInternalLinks(blogFeed);
     }
 
     blogFilterBtns.forEach((button) => {

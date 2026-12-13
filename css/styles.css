@@ -2164,7 +2164,7 @@ body.menu-open {
 .timeline-list::before {
   content: "";
   position: absolute;
-  left: 11px;
+  left: 10px;
   top: 28px;
   bottom: 28px;
   width: 2px;
@@ -2527,6 +2527,10 @@ body.menu-open {
     justify-content: center;
     text-align: center;
     padding: 8px 10px;
+  }
+
+  .filter-bar .filter-btn:first-child:nth-last-child(5) {
+    grid-column: 1 / -1;
   }
 
   .hero-banner-wrap::after {
