@@ -352,12 +352,22 @@ document.addEventListener('DOMContentLoaded', () => {
       dateEl.className = 'blog-date';
       dateEl.textContent = post.date;
 
-      const tagEl = document.createElement('span');
-      tagEl.className = 'tag tag-gold';
-      tagEl.textContent = post.category;
+      const tagWrap = document.createElement('div');
+      tagWrap.className = 'blog-tags';
+
+      const postTags = Array.isArray(post.tags) && post.tags.length > 0
+        ? post.tags
+        : [post.category].filter(Boolean);
+
+      postTags.forEach((tagName, tagIdx) => {
+        const tagEl = document.createElement('span');
+        tagEl.className = tagIdx === 0 ? 'tag tag-gold' : 'tag';
+        tagEl.textContent = tagName;
+        tagWrap.appendChild(tagEl);
+      });
 
       meta.appendChild(dateEl);
-      meta.appendChild(tagEl);
+      meta.appendChild(tagWrap);
 
       if (post.author) {
         const authorEl = document.createElement('span');
@@ -412,6 +422,26 @@ document.addEventListener('DOMContentLoaded', () => {
         details.appendChild(figure);
       }
 
+      if (Array.isArray(post.cta) && post.cta.length > 0) {
+        const ctaWrap = document.createElement('div');
+        ctaWrap.className = 'blog-cta';
+        post.cta.forEach((item) => {
+          const link = document.createElement('a');
+          link.href = item.href;
+          link.className = item.style === 'primary' ? 'btn btn-primary' : 'btn btn-secondary';
+          link.textContent = item.label;
+          if (item.href && item.href.indexOf('mailto:') !== 0 && item.href.indexOf('#') !== 0) {
+            const isExternal = /^https?:/i.test(item.href);
+            if (isExternal) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            }
+          }
+          ctaWrap.appendChild(link);
+        });
+        details.appendChild(ctaWrap);
+      }
+
       bodyWrap.appendChild(details);
 
       const actions = document.createElement('div');
@@ -464,7 +494,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const normalized = category.toLowerCase();
       const filtered = normalized === 'all'
         ? posts
-        : posts.filter((post) => (post.category || '').trim().toLowerCase() === normalized);
+        : posts.filter((post) => {
+            const matchesCategory = (post.category || '').trim().toLowerCase() === normalized;
+            const matchesTags = Array.isArray(post.tags) &&
+              post.tags.some((t) => t.trim().toLowerCase() === normalized);
+            return matchesCategory || matchesTags;
+          });
 
       if (filtered.length === 0) {
         const empty = document.createElement('p');
