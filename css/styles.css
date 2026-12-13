@@ -2355,6 +2355,10 @@ body.menu-open {
   justify-content: center;
   overflow: hidden;
 }
+.partner-logo-box-dark {
+  background: #14141C;
+  border-color: var(--border-strong);
+}
 
 .partner-logo-img {
   display: block;
