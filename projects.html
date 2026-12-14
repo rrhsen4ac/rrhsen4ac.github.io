@@ -8,7 +8,9 @@
   <meta property="og:title" content="Progress | RRHS En4AC" />
   <meta property="og:description" content="The nonprofits RRHS En4AC is working with, the project for each one, its current stage and our timeline." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://rrhsen4ac.github.io/projects" />
   <meta property="og:url" content="https://rrhsen4ac.github.io/projects" />
+  <script>document.documentElement.className = 'js';</script>
   <meta property="og:image" content="https://rrhsen4ac.github.io/assets/rrhs_en4ac_banner.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
@@ -54,12 +56,12 @@
         <aside class="facts" aria-label="Progress totals">
           <h2>Totals</h2>
           <dl>
-            <div><dt>Nonprofits contacted</dt><dd id="count-contacted">123</dd></div>
-            <div><dt>Interested</dt><dd id="count-interested">4</dd></div>
-            <div><dt>Active projects</dt><dd id="count-active">1</dd></div>
-            <div><dt>Delivered</dt><dd id="count-delivered">0</dd></div>
+            <div><dt>Nonprofits contacted</dt><dd>123</dd></div>
+            <div><dt>Interested</dt><dd>4</dd></div>
+            <div><dt>Active projects</dt><dd>1</dd></div>
+            <div><dt>Delivered</dt><dd>0</dd></div>
           </dl>
-          <p class="note">Last updated <span id="progress-updated">December 14, 2026</span></p>
+          <p class="note">Last updated <span>December 14, 2026</span></p>
         </aside>
       </div>
     </section>
@@ -70,7 +72,14 @@
           <h2>Partner tracker</h2>
           <p>Each project moves through six stages. The bar shows where it is now.</p>
         </div>
-        <ol class="stage-key" id="stage-key" aria-label="Project stages"></ol>
+        <ol class="stage-key" aria-label="Project stages">
+          <li><b>1</b>Contacted</li>
+          <li><b>2</b>Interested</li>
+          <li><b>3</b>Discovery call</li>
+          <li><b>4</b>Planning</li>
+          <li><b>5</b>Building</li>
+          <li><b>6</b>Delivered</li>
+        </ol>
         <table class="tracker">
           <thead>
             <tr>
@@ -80,8 +89,71 @@
               <th scope="col">Next step</th>
             </tr>
           </thead>
-          <tbody id="tracker-body">
-            <tr><td colspan="4">Loading the tracker. If this doesn't change, turn on JavaScript or email rrhs.en4ac@gmail.com.</td></tr>
+          <tbody>
+            <!-- Changing Expectations -->
+            <tr>
+              <td data-label="Nonprofit">
+                <span class="org-name"><a href="https://www.changeexpectations.org/" target="_blank" rel="noopener noreferrer">Changing Expectations</a></span>
+                <span class="org-meta"><span class="status status-active">Active</span></span>
+              </td>
+              <td data-label="Project">
+                <span class="project-title">Responsible AI Design Studio</span>
+                <span class="project-note">A one-year program for which Changing Expectations is applying for a grant, with Round Rock High School as the main location.</span>
+              </td>
+              <td data-label="Stage" class="col-stage">
+                <div class="stage-bar" role="img" aria-label="Stage 4 of 6: Planning"><span class="on"></span><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span></div>
+                <div class="stage-name">4. Planning<br /><small>Grant application in progress</small></div>
+              </td>
+              <td data-label="Next step" class="next">Stay in touch through the grant application and plan the studio with their team.</td>
+            </tr>
+            <!-- Big Brothers Big Sisters of Central Texas -->
+            <tr>
+              <td data-label="Nonprofit">
+                <span class="org-name"><a href="https://www.bigmentoring.org/" target="_blank" rel="noopener noreferrer">Big Brothers Big Sisters of Central Texas</a></span>
+                <span class="org-meta"><span class="status status-talks">In talks</span></span>
+              </td>
+              <td data-label="Project">
+                <span class="project-title">Technology and design support</span>
+                <span class="project-note">Student tech and design work supporting youth mentoring. Specific project to be set on the first call.</span>
+              </td>
+              <td data-label="Stage" class="col-stage">
+                <div class="stage-bar" role="img" aria-label="Stage 3 of 6: Discovery call"><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span><span></span></div>
+                <div class="stage-name">3. Discovery call<br /><small>Call being scheduled</small></div>
+              </td>
+              <td data-label="Next step" class="next">Hold the partnership call and pick a first project.</td>
+            </tr>
+            <!-- MoonShine Wildlife Rehabilitation -->
+            <tr>
+              <td data-label="Nonprofit">
+                <span class="org-name"><a href="https://moonshinewildliferehab.org/" target="_blank" rel="noopener noreferrer">MoonShine Wildlife Rehabilitation</a></span>
+                <span class="org-meta"><span class="status status-talks">In talks</span></span>
+              </td>
+              <td data-label="Project">
+                <span class="project-title">Design, CAD and website support</span>
+                <span class="project-note">Support for their wildlife rescue and rehabilitation work. Specific project to be set on the first call.</span>
+              </td>
+              <td data-label="Stage" class="col-stage">
+                <div class="stage-bar" role="img" aria-label="Stage 2 of 6: Interested"><span class="on"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
+                <div class="stage-name">2. Interested</div>
+              </td>
+              <td data-label="Next step" class="next">Schedule a discovery call.</td>
+            </tr>
+            <!-- Georgetown Arts & Culture -->
+            <tr>
+              <td data-label="Nonprofit">
+                <span class="org-name"><a href="https://georgetowntexas.gov/government/arts_and_culture/" target="_blank" rel="noopener noreferrer">Georgetown Arts &amp; Culture</a></span>
+                <span class="org-meta"><span class="status status-talks">In talks</span></span>
+              </td>
+              <td data-label="Project">
+                <span class="project-title">Artist and exhibition videos</span>
+                <span class="project-note">Short videos for local artists and exhibitions, plus design and tech help.</span>
+              </td>
+              <td data-label="Stage" class="col-stage">
+                <div class="stage-bar" role="img" aria-label="Stage 2 of 6: Interested"><span class="on"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
+                <div class="stage-name">2. Interested</div>
+              </td>
+              <td data-label="Next step" class="next">Schedule a discovery call.</td>
+            </tr>
           </tbody>
         </table>
         <p class="tracker-foot">Projects marked &ldquo;to be set on the first call&rdquo; will be filled in after each discovery call.</p>
@@ -94,7 +166,50 @@
           <h2>Timeline</h2>
           <p>What we've done so far and what's coming up.</p>
         </div>
-        <ol class="timeline" id="timeline-list"></ol>
+        <ol class="timeline">
+          <li>
+            <span class="when">December 5–8, 2026</span>
+            <h3>Outreach begins <span class="status status-done">Done</span></h3>
+            <p>We started emailing Central Texas nonprofits to offer free student help with engineering, CAD, web, apps, design and media. The first 10 organizations were in Williamson County and Austin.</p>
+          </li>
+          <li>
+            <span class="when">December 10–11, 2026</span>
+            <h3>123 nonprofits contacted <span class="status status-done">Done</span></h3>
+            <p>The first outreach round finished with 123 organizations contacted in Round Rock, Georgetown, Cedar Park and the Austin area.</p>
+          </li>
+          <li>
+            <span class="when">December 11, 2026</span>
+            <h3>First four nonprofits reply <span class="status status-done">Done</span></h3>
+            <p>Four organizations said they want to work with us:</p>
+            <ul class="plain-list">
+              <li>Changing Expectations: Responsible AI Design Studio (grant application)</li>
+              <li>Big Brothers Big Sisters of Central Texas: technology and design</li>
+              <li>MoonShine Wildlife Rehabilitation: design, CAD and web</li>
+              <li>Georgetown Arts &amp; Culture: artist and exhibition videos, design</li>
+            </ul>
+          </li>
+          <li>
+            <span class="when">December 13, 2026</span>
+            <h3>First partners announced <span class="status status-done">Done</span></h3>
+            <p>We posted an update about the first organizations to respond.</p>
+            <p><a href="blog.html#first_wave_nonprofits_dec_2026">Read the update</a></p>
+          </li>
+          <li class="upcoming">
+            <span class="when">December 2026 – January 2027</span>
+            <h3>Discovery calls and planning <span class="status status-talks">In progress</span></h3>
+            <p>Calls with each interested nonprofit to agree on a specific project, while we follow up with the rest of the outreach list.</p>
+          </li>
+          <li class="upcoming">
+            <span class="when">Date TBA</span>
+            <h3>First member interest meeting <span class="status status-planned">Planned</span></h3>
+            <p>Meeting time and room will go out on Remind (code rrhsen4ac) and to everyone who fills out the membership form.</p>
+          </li>
+          <li class="upcoming">
+            <span class="when">Spring 2027</span>
+            <h3>First projects start <span class="status status-planned">Planned</span></h3>
+            <p>Student teams begin work on the projects set during the discovery calls.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -163,7 +278,6 @@
     </div>
   </footer>
 
-  <script src="js/progress.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

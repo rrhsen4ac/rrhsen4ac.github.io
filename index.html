@@ -8,7 +8,9 @@
   <meta property="og:title" content="RRHS En4AC | Round Rock High School" />
   <meta property="og:description" content="The Round Rock High School chapter of Enrichment For A Cause. Students doing free software, CAD, web, design and media projects for Central Texas nonprofits." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://rrhsen4ac.github.io/" />
   <meta property="og:url" content="https://rrhsen4ac.github.io/" />
+  <script>document.documentElement.className = 'js';</script>
   <meta property="og:image" content="https://rrhsen4ac.github.io/assets/rrhs_en4ac_banner.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
@@ -60,8 +62,8 @@
           <h2>Chapter at a glance</h2>
           <dl>
             <div><dt>Started</dt><dd>December 2026</dd></div>
-            <div><dt>Nonprofits contacted</dt><dd id="count-contacted">123</dd></div>
-            <div><dt>Nonprofits interested</dt><dd id="count-interested">4</dd></div>
+            <div><dt>Nonprofits contacted</dt><dd>123</dd></div>
+            <div><dt>Nonprofits interested</dt><dd>4</dd></div>
             <div><dt>Cost to nonprofits</dt><dd>Free</dd></div>
           </dl>
         </aside>
@@ -77,11 +79,40 @@
           </div>
           <a href="projects.html" class="more-link">Full progress and timeline</a>
         </div>
-        <ul class="snapshot" id="snapshot">
-          <li><span class="org-name">Changing Expectations</span><span class="project">Responsible AI Design Studio</span><span>Planning</span></li>
-          <li><span class="org-name">Big Brothers Big Sisters of Central Texas</span><span class="project">Technology and design support</span><span>Discovery call</span></li>
-          <li><span class="org-name">MoonShine Wildlife Rehabilitation</span><span class="project">Design, CAD and website support</span><span>Interested</span></li>
-          <li><span class="org-name">Georgetown Arts &amp; Culture</span><span class="project">Artist and exhibition videos</span><span>Interested</span></li>
+        <!-- Keep this list in sync with the partner tracker in projects.html (see README). -->
+        <ul class="snapshot">
+          <li>
+            <span class="org-name">Changing Expectations</span>
+            <span class="project">Responsible AI Design Studio</span>
+            <div>
+              <div class="stage-bar" role="img" aria-label="Stage 4 of 6: Planning"><span class="on"></span><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span></div>
+              <div class="stage-name">4. Planning<br /><small>Grant application in progress</small></div>
+            </div>
+          </li>
+          <li>
+            <span class="org-name">Big Brothers Big Sisters of Central Texas</span>
+            <span class="project">Technology and design support</span>
+            <div>
+              <div class="stage-bar" role="img" aria-label="Stage 3 of 6: Discovery call"><span class="on"></span><span class="on"></span><span class="now"></span><span></span><span></span><span></span></div>
+              <div class="stage-name">3. Discovery call<br /><small>Call being scheduled</small></div>
+            </div>
+          </li>
+          <li>
+            <span class="org-name">MoonShine Wildlife Rehabilitation</span>
+            <span class="project">Design, CAD and website support</span>
+            <div>
+              <div class="stage-bar" role="img" aria-label="Stage 2 of 6: Interested"><span class="on"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
+              <div class="stage-name">2. Interested</div>
+            </div>
+          </li>
+          <li>
+            <span class="org-name">Georgetown Arts &amp; Culture</span>
+            <span class="project">Artist and exhibition videos</span>
+            <div>
+              <div class="stage-bar" role="img" aria-label="Stage 2 of 6: Interested"><span class="on"></span><span class="now"></span><span></span><span></span><span></span><span></span></div>
+              <div class="stage-name">2. Interested</div>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
@@ -113,22 +144,12 @@
       </div>
     </section>
 
+
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>How a project runs</h2>
+          <h2>Get involved</h2>
         </div>
-        <ol class="steps">
-          <li><h3>Discovery call</h3><p>A short call with the nonprofit's staff to understand what they need.</p></li>
-          <li><h3>Plan</h3><p>We agree on one clear deliverable and a timeline.</p></li>
-          <li><h3>Build and test</h3><p>A student team builds it and checks in with staff every few weeks.</p></li>
-          <li><h3>Hand off</h3><p>The nonprofit gets the finished work, the source files and a short guide.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
         <div class="grid-2">
           <div class="card">
             <h3>RRHS students</h3>
@@ -144,7 +165,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
           <h2>Who runs the chapter</h2>
@@ -214,7 +235,6 @@
     </div>
   </footer>
 
-  <script src="js/progress.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
