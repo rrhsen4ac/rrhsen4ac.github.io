@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RRHS En4AC | Student Engineering for Central Texas Nonprofits</title>
-  <meta name="description" content="Founded at Round Rock High School as part of the Enrichment For A Cause network (en4ac.org), RRHS En4AC connects student engineers and designers with Central Texas nonprofits to build free software, hardware, assistive technology, and digital tools." />
-  <meta property="og:title" content="RRHS En4AC | Engineering for Community Impact" />
-  <meta property="og:description" content="Round Rock High School chapter of Enrichment For A Cause. Free student software, hardware, CAD, and digital tools for Central Texas nonprofits." />
+  <title>RRHS En4AC | Round Rock High School</title>
+  <meta name="description" content="The Round Rock High School chapter of Enrichment For A Cause. Students doing free software, CAD, web, design and media projects for Central Texas nonprofits." />
+  <meta property="og:title" content="RRHS En4AC | Round Rock High School" />
+  <meta property="og:description" content="The Round Rock High School chapter of Enrichment For A Cause. Students doing free software, CAD, web, design and media projects for Central Texas nonprofits." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rrhsen4ac.github.io/" />
   <meta property="og:image" content="https://rrhsen4ac.github.io/assets/rrhs_en4ac_banner.jpeg" />
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/rrhs_en4ac_logo.jpeg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -23,347 +23,151 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="brand-logo" />
+        <img src="assets/rrhs_en4ac_logo.jpeg" alt="" class="brand-logo" width="38" height="38" />
         <span class="brand-text">
           <strong>RRHS En4AC</strong>
           <span>Enrichment For A Cause</span>
         </span>
       </a>
-
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-
-      <nav id="primary-nav" class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="active" aria-current="page">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="blog.html">Blog</a>
-        <a href="join.html">Join</a>
-        <a href="partners.html" class="nav-cta">Partner With Us</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-links" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects.html">Progress</a>
+        <a href="partners.html">For Nonprofits</a>
+        <a href="blog.html">Updates</a>
+        <a href="join.html" class="nav-cta">Join the Club</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero with Seamless Banner -->
-    <section class="hero">
-      <div class="hero-banner-stage">
-        <div class="hero-banner-wrap">
-          <img src="assets/rrhs_en4ac_banner.jpeg" alt="RRHS En4AC Round Rock High School chapter banner" class="hero-banner" />
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-meta-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Active Chapter &middot; 123 Nonprofits Contacted &middot; 4 Active Leads</span>
-          </div>
-          <h1>Engineering for Community Impact.</h1>
-          <p class="hero-lead">
-            Founded at Round Rock High School as part of the Enrichment For A Cause network (<a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer" class="inline-link">en4ac.org</a>), RRHS En4AC connects student engineers and designers with Central Texas nonprofits to build free software, hardware, assistive technology, and digital tools. All experience levels are welcome.
+    <section class="page-intro">
+      <div class="container intro-grid">
+        <div>
+          <span class="eyebrow">Round Rock High School &middot; En4AC chapter</span>
+          <h1>Students building free tech and design projects for Central Texas nonprofits.</h1>
+          <p class="lead">
+            We are the Round Rock High School chapter of <a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">Enrichment For A Cause</a>.
+            Small student teams take on software, CAD, web, design and media work that local nonprofits need but can't easily pay for.
+            Any RRHS student can join. No experience needed.
           </p>
-          <div class="hero-actions">
-            <a href="join.html" class="btn btn-primary">
-              Join the Club
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="partners.html" class="btn btn-secondary">Partner With Us</a>
-            <a href="projects.html" class="btn btn-ghost">See how projects work &rarr;</a>
+          <div class="intro-actions">
+            <a href="join.html" class="btn btn-primary">Join the club</a>
+            <a href="partners.html" class="btn btn-secondary">Work with us as a nonprofit</a>
           </div>
         </div>
+        <aside class="facts" aria-label="Chapter at a glance">
+          <h2>Chapter at a glance</h2>
+          <dl>
+            <div><dt>Started</dt><dd>December 2026</dd></div>
+            <div><dt>Nonprofits contacted</dt><dd id="count-contacted">123</dd></div>
+            <div><dt>Nonprofits interested</dt><dd id="count-interested">4</dd></div>
+            <div><dt>Cost to nonprofits</dt><dd>Free</dd></div>
+          </dl>
+        </aside>
       </div>
     </section>
 
-    <!-- Network Track Record Strip -->
-    <section class="network-band" aria-label="En4AC Network Track Record">
-      <div class="container">
-        <div class="network-grid">
-          <div class="network-cell">
-            <h2>New Round Rock Chapter. Proven Network Model.</h2>
-            <p>
-              RRHS En4AC expands the student engineering model established at the Westlake High School chapter (<a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer" class="inline-link">en4ac.org</a>). In December 2026, our chapter reached out to 123 Central Texas nonprofits and is now scheduling kickoff calls with our first four interested partner organizations.
-            </p>
-          </div>
-          <div class="network-cell">
-            <div class="metric-val">80+</div>
-            <div class="metric-label">Members across the En4AC network</div>
-          </div>
-          <div class="network-cell">
-            <div class="metric-val">200+</div>
-            <div class="metric-label">Network student volunteer hours</div>
-          </div>
-          <div class="network-cell">
-            <div class="metric-val">$0</div>
-            <div class="metric-label">Cost to Central Texas nonprofits</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What We Build -->
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">Capabilities</span>
-            <h2>What RRHS Teams Build</h2>
-            <p class="section-lead">
-              Small student pods partner directly with nonprofit staff to deliver practical, low-maintenance tools at zero cost.
-            </p>
+        <div class="section-head-row">
+          <div class="section-head">
+            <h2>Where things stand</h2>
+            <p>The nonprofits we're working with right now, the project with each one, and how far along it is.</p>
           </div>
-          <a href="projects.html" class="text-link">
-            View project tracks &amp; workflow
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
+          <a href="projects.html" class="more-link">Full progress and timeline</a>
         </div>
-
-        <div class="bento-grid reveal">
-          <article class="bento-item">
-            <div class="bento-top">
-              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-              <span class="bento-index">01</span>
-            </div>
-            <h3>Software &amp; Data Systems</h3>
-            <p>Custom tools that replace cluttered spreadsheets and save staff hours on daily tracking, reporting, and coordination.</p>
-            <ul class="bento-list">
-              <li>Donor &amp; volunteer trackers</li>
-              <li>Inventory databases</li>
-              <li>Impact dashboards</li>
-            </ul>
-          </article>
-
-          <article class="bento-item">
-            <div class="bento-top">
-              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                <rect x="9" y="9" width="6" height="6"></rect>
-                <path d="M15 2v2"></path><path d="M15 20v2"></path>
-                <path d="M2 15h2"></path><path d="M20 15h2"></path>
-              </svg>
-              <span class="bento-index">02</span>
-            </div>
-            <h3>Hardware &amp; CAD</h3>
-            <p>Physical prototypes, 3D-printed assistive devices, and low-cost environmental sensor kits engineered for real users.</p>
-            <ul class="bento-list">
-              <li>Assistive switches &amp; grips</li>
-              <li>Water &amp; sensor kits</li>
-              <li>Custom 3D-printed parts</li>
-            </ul>
-          </article>
-
-          <article class="bento-item">
-            <div class="bento-top">
-              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-              <span class="bento-index">03</span>
-            </div>
-            <h3>Web, Media &amp; Digital Design</h3>
-            <p>Clear, mobile-friendly websites, sponsorship packets, and step-by-step guides that help neighbors reach your programs.</p>
-            <ul class="bento-list">
-              <li>Website refreshes</li>
-              <li>Sponsorship packets</li>
-              <li>Artist &amp; event videos</li>
-            </ul>
-          </article>
-
-          <article class="bento-item">
-            <div class="bento-top">
-              <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-              <span class="bento-index">04</span>
-            </div>
-            <h3>STEM Outreach &amp; Volunteering</h3>
-            <p>Hands-on workshops, youth coding kits, and student volunteers supporting local schools and community tech events.</p>
-            <ul class="bento-list">
-              <li>Youth STEM kits</li>
-              <li>Robotics &amp; CAD tutoring</li>
-              <li>Senior tech help desks</li>
-            </ul>
-          </article>
-        </div>
+        <ul class="snapshot" id="snapshot">
+          <li><span class="org-name">Changing Expectations</span><span class="project">Responsible AI Design Studio</span><span>Planning</span></li>
+          <li><span class="org-name">Big Brothers Big Sisters of Central Texas</span><span class="project">Technology and design support</span><span>Discovery call</span></li>
+          <li><span class="org-name">MoonShine Wildlife Rehabilitation</span><span class="project">Design, CAD and website support</span><span>Interested</span></li>
+          <li><span class="org-name">Georgetown Arts &amp; Culture</span><span class="project">Artist and exhibition videos</span><span>Interested</span></li>
+        </ul>
       </div>
     </section>
-<!-- December Outreach Momentum -->
-    <section class="section section-surface">
+
+    <section class="section section-alt">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">December 2026 Update</span>
-            <h2>First Central Texas Nonprofits Interested</h2>
-            <p class="section-lead">
-              Following our outreach to 123 organizations across Round Rock, Georgetown, Cedar Park, and Austin, we are scheduling kickoff calls and active collaborations with our first wave of partners.
-            </p>
-          </div>
-          <a href="partners.html#nonprofits" class="text-link">
-            See all partners &amp; logos &rarr;
-          </a>
+        <div class="section-head">
+          <h2>What we work on</h2>
+          <p>Projects are sized so a team of three to six students can finish them in a semester, and built on tools the nonprofit's staff can keep running.</p>
         </div>
-
-        <div class="logistics-strip reveal">
-          <div class="logistics-cell">
-            <span>Interested / In Discussions</span>
-            <p><strong>MoonShine Wildlife Rehabilitation</strong> &mdash; Design, CAD &amp; Web</p>
-            <p><strong>Georgetown Arts &amp; Culture</strong> &mdash; Design, Media &amp; Exhibition Videos</p>
+        <div class="areas">
+          <div class="area">
+            <h3>Software and data</h3>
+            <p>Volunteer and donor trackers, inventory sheets, simple dashboards.</p>
           </div>
-          <div class="logistics-cell">
-            <span>Interested / In Discussions</span>
-            <p><strong>Big Brothers Big Sisters of Central Texas</strong> &mdash; Technology &amp; Design</p>
-            <p><a href="projects.html#timeline" class="inline-link">View outreach timeline &rarr;</a></p>
+          <div class="area">
+            <h3>Hardware and CAD</h3>
+            <p>3D-printed parts, assistive devices, sensor kits.</p>
           </div>
-          <div class="logistics-cell">
-            <span>Active Collaboration</span>
-            <p><strong>Changing Expectations</strong> &mdash; 1-Year Responsible AI Design Studio Grant (RRHS)</p>
-            <p><a href="blog.html#first_wave_nonprofits_dec_2026" class="inline-link">Read the Dec 13 announcement &rarr;</a></p>
+          <div class="area">
+            <h3>Web, design and media</h3>
+            <p>Website updates, flyers, sponsorship packets, short videos.</p>
+          </div>
+          <div class="area">
+            <h3>STEM outreach</h3>
+            <p>Workshops, coding kits and volunteers for community events.</p>
           </div>
         </div>
       </div>
     </section>
-    <!-- Two-Column Audience Split -->
+
     <section class="section">
       <div class="container">
-        <div class="section-head-narrow reveal">
-          <span class="kicker">Where to Start</span>
-          <h2>Two Ways to Get Involved</h2>
+        <div class="section-head">
+          <h2>How a project runs</h2>
         </div>
+        <ol class="steps">
+          <li><h3>Discovery call</h3><p>A short call with the nonprofit's staff to understand what they need.</p></li>
+          <li><h3>Plan</h3><p>We agree on one clear deliverable and a timeline.</p></li>
+          <li><h3>Build and test</h3><p>A student team builds it and checks in with staff every few weeks.</p></li>
+          <li><h3>Hand off</h3><p>The nonprofit gets the finished work, the source files and a short guide.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <div class="split-grid">
-          <article class="split-card split-card-accent reveal">
-            <div>
-              <span class="kicker">For RRHS Students</span>
-              <h3>Join the Club</h3>
-              <p>
-                Students signing up right now shape RRHS En4AC from day one. Pick up coding, CAD, or design skills on a student project team and contribute to real community work.
-              </p>
-              <ul class="check-list">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Open to grades 9 to 12 with zero prerequisites</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Ground-floor leadership and real project ownership</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Deliverables built for real Central Texas organizations</span>
-                </li>
-              </ul>
-            </div>
-            <div class="split-actions">
-              <a href="join.html" class="btn btn-primary">Membership Application</a>
-            </div>
-          </article>
-
-          <article class="split-card reveal">
-            <div>
-              <span class="kicker">For Central Texas Nonprofits</span>
-              <h3>Launch Our First Builds</h3>
-              <p>
-                Become a partner for our Winter 2026 / Spring 2027 cycle. Share what slows your staff down, and our student leads will design a zero-cost prototype.
-              </p>
-              <ul class="check-list">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Dedicated student project team at $0 cost</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Light staff commitment starting with a 15-minute call</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Clean handoff documentation so your staff owns the tool</span>
-                </li>
-              </ul>
-            </div>
-            <div class="split-actions">
-              <a href="partners.html" class="btn btn-secondary">Propose a Project</a>
-              <a href="mailto:rrhs.en4ac@gmail.com?subject=RRHS%20En4AC%20Partnership%20Inquiry" class="btn btn-ghost">Email our team &rarr;</a>
-            </div>
-          </article>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h3>RRHS students</h3>
+            <p>Open to grades 9&ndash;12. You'll join a project team, learn as you go and do work that a real organization will use. Members usually spend one to two hours a week.</p>
+            <a href="join.html" class="btn btn-primary">How to join</a>
+          </div>
+          <div class="card">
+            <h3>Nonprofits</h3>
+            <p>Tell us what slows your team down or what tool you wish you had. It starts with a 15-minute call, and the work is free.</p>
+            <a href="partners.html" class="btn btn-secondary">Partner with us</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter Leadership & Logistics -->
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">Chapter Leadership</span>
-            <h2>Who Runs RRHS En4AC</h2>
-            <p class="section-lead">
-              Launched by Round Rock High School students in alignment with the En4AC organization.
-            </p>
-          </div>
-          <a href="join.html#leadership" class="text-link">
-            Membership &amp; officer status
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
+        <div class="section-head">
+          <h2>Who runs the chapter</h2>
         </div>
-
-        <div class="people-grid">
-          <article class="person-card reveal">
-            <span class="person-role">RRHS Chapter Lead</span>
+        <div class="grid-3">
+          <div class="person">
+            <span class="role">Chapter Lead</span>
             <h3>Savir Anand</h3>
-            <p>Leads the chapter, Central Texas nonprofit outreach, and team formation at Round Rock High School.</p>
-          </article>
-
-          <article class="person-card reveal">
-            <span class="person-role">RRHS Member &amp; En4AC Co-Founder</span>
+            <p>Runs the chapter, nonprofit outreach and team formation.</p>
+          </div>
+          <div class="person">
+            <span class="role">Co-Founder</span>
             <h3>Manit Kalra</h3>
-            <p>Co-founder of Enrichment For A Cause RRHS chapter, aids in Central Texas nonprofit outreach.</p>
-          </article>
-
-          <article class="person-card person-card-open reveal">
-            <span class="person-role">Applications Closed</span>
-            <h3>Officer Team</h3>
-            <p>Officer applications are closed for the time being. New students can still join the club anytime through our Membership Application.</p>
-            <a href="join.html#leadership" class="text-link">View membership details &rarr;</a>
-          </article>
-        </div>
-
-        <div class="logistics-strip reveal">
-          <div class="logistics-cell">
-            <span>Meeting Schedule</span>
-            <p>First interest meeting TBA. Join our Remind (code: <a href="https://www.remind.com/join/rrhsen4ac" target="_blank" rel="noopener noreferrer" class="inline-link"><strong>rrhsen4ac</strong></a>) or submit the <a href="join.html" class="inline-link">Membership Application</a> for room, time, and date updates.</p>
+            <p>Co-founded the RRHS chapter and helps with nonprofit outreach.</p>
           </div>
-          <div class="logistics-cell">
-            <span>Experience Level</span>
-            <p>Open to all RRHS students. No prior coding, CAD, or engineering experience needed.</p>
-          </div>
-          <div class="logistics-cell">
-            <span>Direct Contact</span>
-            <p><a href="mailto:rrhs.en4ac@gmail.com" class="inline-link">rrhs.en4ac@gmail.com</a></p>
-            <p><a href="https://www.instagram.com/rrhsen4ac/" target="_blank" rel="noopener noreferrer" class="inline-link">Instagram: @rrhsen4ac</a></p>
+          <div class="person">
+            <span class="role">Contact</span>
+            <h3>Get in touch</h3>
+            <p>
+              <a href="mailto:rrhs.en4ac@gmail.com">rrhs.en4ac@gmail.com</a><br />
+              <a href="https://www.instagram.com/rrhsen4ac/" target="_blank" rel="noopener noreferrer">Instagram @rrhsen4ac</a><br />
+              Remind code: <a href="https://www.remind.com/join/rrhsen4ac" target="_blank" rel="noopener noreferrer">rrhsen4ac</a>
+            </p>
           </div>
         </div>
       </div>
@@ -374,52 +178,43 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <a href="index.html" class="brand">
-            <img src="assets/rrhs_en4ac_logo.jpeg" alt="RRHS En4AC Logo" class="brand-logo" />
-            <span class="brand-text">
-              <strong>RRHS En4AC</strong>
-              <span>Enrichment For A Cause</span>
-            </span>
-          </a>
-          <p>Round Rock High School student engineers and designers building free technical tools for Central Texas nonprofits.</p>
+          <strong>RRHS En4AC</strong>
+          <p>The Round Rock High School chapter of Enrichment For A Cause. Students doing free technical and design work for Central Texas nonprofits.</p>
         </div>
-
-        <div class="footer-col">
-          <h3>Pages</h3>
+        <div>
+          <h2>Pages</h2>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="join.html">Join</a></li>
-            <li><a href="partners.html">Partners</a></li>
+            <li><a href="projects.html">Progress</a></li>
+            <li><a href="partners.html">For Nonprofits</a></li>
+            <li><a href="blog.html">Updates</a></li>
+            <li><a href="join.html">Join the Club</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h3>Student Forms</h3>
+        <div>
+          <h2>Students</h2>
           <ul>
-            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Membership Application</a></li>
-            <li><a href="join.html#leadership">Officer Applications (Closed)</a></li>
+            <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScPjmkqYdiIAgKJ3TWV0qsNjdN_ddfZj4LU7wjjNR-DDlXR9w/viewform" target="_blank" rel="noopener noreferrer">Membership form</a></li>
+            <li><a href="https://www.remind.com/join/rrhsen4ac" target="_blank" rel="noopener noreferrer">Remind: rrhsen4ac</a></li>
           </ul>
         </div>
-
-        <div class="footer-col">
-          <h3>Network &amp; Contact</h3>
+        <div>
+          <h2>Contact</h2>
           <ul>
-            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">En4AC Network (en4ac.org)</a></li>
             <li><a href="mailto:rrhs.en4ac@gmail.com">rrhs.en4ac@gmail.com</a></li>
-            <li><a href="https://www.instagram.com/rrhsen4ac/" target="_blank" rel="noopener noreferrer">Instagram (@rrhsen4ac)</a></li>
+            <li><a href="https://www.instagram.com/rrhsen4ac/" target="_blank" rel="noopener noreferrer">Instagram @rrhsen4ac</a></li>
+            <li><a href="https://www.en4ac.org" target="_blank" rel="noopener noreferrer">en4ac.org</a></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <p>&copy; 2026 RRHS En4AC. Part of Enrichment For A Cause.</p>
-        <p>Round Rock, Texas</p>
+        <span>&copy; 2026 RRHS En4AC &middot; Round Rock, Texas</span>
+        <span>Part of Enrichment For A Cause</span>
       </div>
     </div>
   </footer>
 
+  <script src="js/progress.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
