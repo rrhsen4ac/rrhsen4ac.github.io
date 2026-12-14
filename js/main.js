@@ -1,26 +1,26 @@
+/* RRHS En4AC — site scripts */
+
+// Show clean URLs (/projects instead of /projects.html) on the live site
 (() => {
   const { protocol, pathname, search, hash } = window.location;
   if (protocol !== 'http:' && protocol !== 'https:') return;
-
   const cleanRoutes = {
-    '/': '/home',
-    '/index': '/home',
-    '/index.html': '/home',
-    '/home.html': '/home',
+    '/index': '/',
+    '/index.html': '/',
+    '/home': '/',
+    '/home.html': '/',
     '/projects.html': '/projects',
     '/blog.html': '/blog',
     '/join.html': '/join',
     '/partners.html': '/partners',
   };
-
   const cleanPath = cleanRoutes[pathname];
-  if (cleanPath && window.history && typeof window.history.replaceState === 'function') {
+  if (cleanPath && window.history && window.history.replaceState) {
     window.history.replaceState(null, '', cleanPath + search + hash);
   }
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Rewrite internal .html links to clean paths on deployed HTTP(S) hosts (e.g. GitHub Pages)
   const { protocol, hostname } = window.location;
   const shouldRewriteLinks =
     (protocol === 'http:' || protocol === 'https:') &&
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!shouldRewriteLinks || !root) return;
     root.querySelectorAll('a[href]').forEach((anchor) => {
       const href = anchor.getAttribute('href');
-      if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('#')) return;
+      if (!href || /^(https?:|mailto:|#)/.test(href)) return;
       const [filePart, hashPart] = href.split('#');
       if (Object.prototype.hasOwnProperty.call(linkMap, filePart)) {
         anchor.setAttribute('href', linkMap[filePart] + (hashPart ? '#' + hashPart : ''));
@@ -47,276 +47,199 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  rewriteInternalLinks(document);
-
-  // =========================================================
-  // 1. Cross-Platform Haptics Engine (Android + iOS Safari + Visual Press)
-  // =========================================================
-  let iosHapticLabel = null;
-
-  const setupIosHapticBridge = () => {
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.setAttribute('switch', '');
-    input.id = 'en4ac-ios-haptic';
-    input.tabIndex = -1;
-    input.setAttribute('aria-hidden', 'true');
-    input.style.cssText =
-      'position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none;';
-
-    const label = document.createElement('label');
-    label.htmlFor = input.id;
-    label.setAttribute('aria-hidden', 'true');
-    label.style.cssText =
-      'position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none;';
-
-    document.body.append(input, label);
-    iosHapticLabel = label;
-  };
-
-  setupIosHapticBridge();
-
-  const triggerHaptic = (style = 'light') => {
-    const patterns = {
-      light: 10,
-      medium: 18,
-      success: [12, 35, 18],
-    };
-
-    if (typeof navigator.vibrate === 'function') {
-      navigator.vibrate(patterns[style] || 10);
-      return;
-    }
-
-    // Fallback for iOS 18+ Safari Taptic Engine
-    if (iosHapticLabel) {
-      iosHapticLabel.click();
-    }
-  };
-
-  // Attach haptics + press-bounce to all interactive controls
-  const interactiveSelector = 'a, button, .btn, .nav-toggle, [role="button"]';
-
-  document.addEventListener('pointerdown', (e) => {
-    if (!e.isTrusted) return;
-    const target = e.target.closest(interactiveSelector);
-    if (!target || target.id === 'en4ac-ios-haptic' || target === iosHapticLabel) return;
-
-    target.classList.add('haptic-pressed');
-    const clearPress = () => target.classList.remove('haptic-pressed');
-    target.addEventListener('pointerup', clearPress, { once: true });
-    target.addEventListener('pointercancel', clearPress, { once: true });
-    target.addEventListener('pointerleave', clearPress, { once: true });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.isTrusted) return;
-    const target = e.target.closest(interactiveSelector);
-    if (!target || target.id === 'en4ac-ios-haptic' || target === iosHapticLabel) return;
-
-    // Menu toggle and copy buttons trigger custom patterns below
-    if (target.matches('.nav-toggle') || target.hasAttribute('data-copy-email')) return;
-    triggerHaptic('light');
-  });
-
-  // =========================================================
-  // 2. Upgraded Mobile Navigation Drawer
-  // =========================================================
+  // ---------- Mobile menu ----------
   const toggleBtn = document.querySelector('.nav-toggle');
   const navLinks = document.getElementById('primary-nav');
-
   if (toggleBtn && navLinks) {
-    // Upgrade toggle button markup to animated 3-bar hamburger -> X
-    toggleBtn.innerHTML = `
-      <span class="hamburger-lines" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    `;
-    if (!toggleBtn.getAttribute('aria-label')) {
-      toggleBtn.setAttribute('aria-label', 'Toggle navigation menu');
-    }
-
-    // Add a clean menu section header at the top of the mobile drawer
-    if (!navLinks.querySelector('.mobile-menu-label')) {
-      const labelEl = document.createElement(navLinks.tagName === 'UL' ? 'li' : 'div');
-      labelEl.className = 'mobile-menu-label';
-      labelEl.textContent = 'Navigation';
-      labelEl.setAttribute('aria-hidden', 'true');
-      navLinks.prepend(labelEl);
-    }
-
-    // Index links for staggered slide-in animations
-    const links = Array.from(navLinks.querySelectorAll('a'));
-    links.forEach((link, idx) => {
-      link.style.setProperty('--item-index', idx);
-    });
-
-    // Create dimmed blurred backdrop right before the drawer
-    const backdrop = document.createElement('div');
-    backdrop.className = 'nav-backdrop';
-    backdrop.setAttribute('aria-hidden', 'true');
-    navLinks.parentElement.insertBefore(backdrop, navLinks);
-
-    // Hide the mobile-only header label on desktop
-    const syncLabelVisibility = () => {
-      const labelEl = navLinks.querySelector('.mobile-menu-label');
-      if (labelEl) {
-        labelEl.style.display = window.innerWidth <= 860 ? 'block' : 'none';
-      }
-    };
-    syncLabelVisibility();
-
-    const setMenuOpen = (open, withHaptic = true) => {
-      toggleBtn.setAttribute('aria-expanded', String(open));
-      navLinks.classList.toggle('is-open', open);
-      backdrop.classList.toggle('is-open', open);
-      document.body.classList.toggle('menu-open', open);
-
-      if (withHaptic) {
-        triggerHaptic('medium');
-      }
-    };
-
     toggleBtn.addEventListener('click', () => {
-      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-      setMenuOpen(!isOpen, true);
+      const open = navLinks.classList.toggle('is-open');
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.textContent = open ? 'Close' : 'Menu';
     });
-
-    // Close when tapping the blurred backdrop
-    backdrop.addEventListener('click', () => setMenuOpen(false, true));
-
-    // Close when tapping any navigation link
-    links.forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false, false));
-    });
-
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
-        setMenuOpen(false, false);
+        navLinks.classList.remove('is-open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.textContent = 'Menu';
         toggleBtn.focus();
       }
     });
-
-    // Reset drawer cleanly if rotated/resized to desktop width
-    window.addEventListener('resize', () => {
-      syncLabelVisibility();
-      if (window.innerWidth > 860 && navLinks.classList.contains('is-open')) {
-        setMenuOpen(false, false);
-      }
-    });
   }
 
-  // =========================================================
-  // 3. Copy Email Button + Toast Notification (with Success Haptic)
-  // =========================================================
-  const copyButtons = document.querySelectorAll('[data-copy-email]');
-  const toast = document.getElementById('toast');
-  let toastTimer;
-
+  // ---------- Toast + copy helpers ----------
+  let toastEl = null;
+  let toastTimer = null;
   const showToast = (message) => {
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-visible');
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'toast';
+      toastEl.setAttribute('role', 'status');
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
   };
 
   const fallbackCopy = (text) => {
-    const tempInput = document.createElement('textarea');
-    tempInput.value = text;
-    tempInput.setAttribute('readonly', '');
-    tempInput.style.position = 'absolute';
-    tempInput.style.left = '-9999px';
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand('copy');
-    tempInput.remove();
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+    area.remove();
   };
 
-  copyButtons.forEach((btn) => {
-    btn.addEventListener('click', async () => {
+  const copyText = (text, message) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => fallbackCopy(text)).finally(() => showToast(message));
+    } else {
+      fallbackCopy(text);
+      showToast(message);
+    }
+  };
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', () => {
       const email = btn.getAttribute('data-copy-email');
-      const label = btn.querySelector('.copy-label');
-
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        fallbackCopy(email);
-      }
-
-      triggerHaptic('success');
-      btn.classList.add('is-copied');
-      if (label) label.textContent = 'Copied to Clipboard';
-      showToast(`Copied ${email} to clipboard`);
-
-      setTimeout(() => {
-        btn.classList.remove('is-copied');
-        if (label) label.textContent = `Copy ${email}`;
-      }, 2400);
+      copyText(email, 'Copied ' + email);
     });
   });
 
-  // =========================================================
-  // 4. Filterable Capability Rows (projects.html) & FAQ Accordions
-  // =========================================================
-  const filterButtons = document.querySelectorAll('[data-filter]');
-  const trackRows = document.querySelectorAll('[data-track]');
+  // ---------- Progress tracker (data in js/progress.js) ----------
+  const stages = window.RRHS_STAGES || [];
+  const partners = window.RRHS_PARTNERS || [];
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
 
-  if (filterButtons.length > 0 && trackRows.length > 0) {
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const selected = button.getAttribute('data-filter');
+  const statusFor = (stage) => {
+    if (stage >= stages.length) return { cls: 'status status-done', label: 'Delivered' };
+    if (stage >= 4) return { cls: 'status status-active', label: 'Active' };
+    return { cls: 'status status-talks', label: 'In talks' };
+  };
 
-        filterButtons.forEach((btn) => {
-          const active = btn === button;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', String(active));
-        });
+  const stageBlock = (p) => {
+    const wrap = el('div');
+    const bar = el('div', 'stage-bar');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', 'Stage ' + p.stage + ' of ' + stages.length + ': ' + stages[p.stage - 1]);
+    stages.forEach((_, i) => {
+      const seg = el('span');
+      if (i + 1 < p.stage) seg.className = 'on';
+      if (i + 1 === p.stage) seg.className = 'now';
+      bar.appendChild(seg);
+    });
+    const name = el('div', 'stage-name', p.stage + '. ' + stages[p.stage - 1]);
+    if (p.stageNote) {
+      name.appendChild(document.createElement('br'));
+      name.appendChild(el('small', null, p.stageNote));
+    }
+    wrap.append(bar, name);
+    return wrap;
+  };
 
-        trackRows.forEach((row) => {
-          const track = row.getAttribute('data-track');
-          row.classList.toggle('is-hidden', selected !== 'all' && track !== selected);
-        });
-      });
+  const tracker = document.getElementById('tracker-body');
+  if (tracker) {
+    tracker.innerHTML = '';
+    partners.forEach((p) => {
+      const tr = el('tr');
+
+      const tdOrg = el('td');
+      tdOrg.dataset.label = 'Nonprofit';
+      const org = el('span', 'org-name');
+      const a = el('a', null, p.name);
+      a.href = p.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      org.appendChild(a);
+      tdOrg.appendChild(org);
+      const st = statusFor(p.stage);
+      const meta = el('span', 'org-meta');
+      meta.appendChild(el('span', st.cls, st.label));
+      tdOrg.appendChild(meta);
+
+      const tdProj = el('td');
+      tdProj.dataset.label = 'Project';
+      tdProj.append(el('span', 'project-title', p.project), el('span', 'project-note', p.projectNote));
+
+      const tdStage = el('td', 'col-stage');
+      tdStage.dataset.label = 'Stage';
+      tdStage.appendChild(stageBlock(p));
+
+      const tdNext = el('td', 'next', p.next);
+      tdNext.dataset.label = 'Next step';
+
+      tr.append(tdOrg, tdProj, tdStage, tdNext);
+      tracker.appendChild(tr);
     });
   }
 
-  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const item = trigger.closest('.faq-item');
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      trigger.setAttribute('aria-expanded', String(!expanded));
-      if (item) {
-        item.classList.toggle('is-open', !expanded);
-      }
+  const snapshot = document.getElementById('snapshot');
+  if (snapshot) {
+    snapshot.innerHTML = '';
+    partners.forEach((p) => {
+      const li = el('li');
+      li.append(el('span', 'org-name', p.name), el('span', 'project', p.project), stageBlock(p));
+      snapshot.appendChild(li);
     });
-  });
+  }
 
-  // =========================================================
-  // 5. Subtle Scroll Reveal
-  // =========================================================
-  const revealEls = document.querySelectorAll('.reveal');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stageKey = document.getElementById('stage-key');
+  if (stageKey) {
+    stages.forEach((s, i) => {
+      const li = el('li');
+      li.append(el('b', null, String(i + 1)), document.createTextNode(s));
+      stageKey.appendChild(li);
+    });
+  }
 
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-    );
+  // Counts
+  const outreach = window.RRHS_OUTREACH || {};
+  const setText = (id, value) => {
+    const node = document.getElementById(id);
+    if (node && value != null) node.textContent = value;
+  };
+  setText('count-contacted', outreach.contacted);
+  setText('count-interested', partners.length);
+  setText('count-active', partners.filter((p) => p.stage >= 4 && p.stage < stages.length).length);
+  setText('count-delivered', partners.filter((p) => p.stage >= stages.length).length);
+  setText('progress-updated', outreach.updated);
 
-    revealEls.forEach((el) => observer.observe(el));
+  // Timeline
+  const timeline = document.getElementById('timeline-list');
+  if (timeline && Array.isArray(window.RRHS_TIMELINE)) {
+    timeline.innerHTML = '';
+    const labels = { done: ['status status-done', 'Done'], current: ['status status-talks', 'In progress'], planned: ['status status-planned', 'Planned'] };
+    window.RRHS_TIMELINE.forEach((item) => {
+      const li = el('li', item.status === 'done' ? '' : 'upcoming');
+      li.appendChild(el('span', 'when', item.when));
+      const h = el('h3', null, item.title);
+      const lab = labels[item.status] || labels.planned;
+      h.appendChild(el('span', lab[0], lab[1]));
+      li.appendChild(h);
+      if (item.text) li.appendChild(el('p', null, item.text));
+      if (Array.isArray(item.list)) {
+        const ul = el('ul', 'plain-list');
+        item.list.forEach((t) => ul.appendChild(el('li', null, t)));
+        li.appendChild(ul);
+      }
+      if (item.link) {
+        const p = el('p');
+        const a = el('a', null, item.link.label);
+        a.href = item.link.href;
+        p.appendChild(a);
+        li.appendChild(p);
+      }
+      timeline.appendChild(li);
+    });
   }
 
   // =========================================================
@@ -475,15 +398,15 @@ document.addEventListener('DOMContentLoaded', () => {
       shareBtn.addEventListener('click', () => {
         const url = window.location.origin + window.location.pathname + '#' + post.id;
         const notify = () => {
-          if (typeof showToast === 'function') showToast('Update link copied');
+          showToast('Update link copied');
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(notify).catch(() => {
-            if (typeof fallbackCopy === 'function') fallbackCopy(url);
+            fallbackCopy(url);
             notify();
           });
         } else {
-          if (typeof fallbackCopy === 'function') fallbackCopy(url);
+          fallbackCopy(url);
           notify();
         }
       });
@@ -545,4 +468,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+
+  rewriteInternalLinks(document);
 });
