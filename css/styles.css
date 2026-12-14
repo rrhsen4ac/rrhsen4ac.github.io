@@ -517,6 +517,19 @@ ul, ol { margin: 0; padding: 0; }
 }
 .partner-logo.dark { background: #1F2A44; }
 .partner-logo img { max-height: 84px; max-width: 100%; width: auto; object-fit: contain; }
+.partner-monogram {
+  min-width: 88px;
+  height: 88px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
 .partner-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .partner-body h3 { font-size: 1.05rem; margin: 6px 0 0; }
 .partner-body p { font-size: 0.92rem; }
