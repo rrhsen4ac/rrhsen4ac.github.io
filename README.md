@@ -1,7 +1,7 @@
 # rrhsen4ac.github.io
 
 Website for the Round Rock High School chapter of Enrichment For A Cause (En4AC).
-Live at https://rrhsen4ac.github.io. It is plain HTML and CSS, so you can edit it on GitHub with the pencil icon. Changes go live in a minute or two.
+Live at https://rrhs.en4ac.org. It is plain HTML and CSS, so you can edit it on GitHub with the pencil icon. Changes go live in a minute or two.
 
 ## Pages
 
