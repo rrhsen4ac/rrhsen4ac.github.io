@@ -35,6 +35,12 @@ In `blog.html`, copy one `<article class="blog-entry">` block, paste it at the t
 ### Partner logos
 Logos live in `assets/partners/`. Logos are hidden on `partners.html` until each organization gives written permission. To show one, add a `<div class="partner-logo"><img src="assets/partners/FILE" alt="NAME logo" /></div>` as the first thing inside that partner's card.
 
+### Organization metadata
+The Organization JSON-LD in the `<head>` of `index.html` describes RRHS En4AC for search engines. Keep its name, website, logo, email, and social links up to date when those details change.
+
+### Project screenshots
+Project screenshots live in `assets/projects/`. The MoonShine "before" screenshot is used in both `projects.html` and `blog.html`; if you replace it, keep the same filename or update both image references and their descriptive alt text.
+
 ## Before publishing
 - Check the page on a phone.
 - If you add a new page, add it to `sitemap.xml` and to the nav and footer on every page.

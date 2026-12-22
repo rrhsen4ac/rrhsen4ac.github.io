@@ -600,6 +600,9 @@ ul, ol { margin: 0; padding: 0; }
 .blog-feed { max-width: 780px; }
 .blog-entry { border-top: 1px solid var(--rule-strong); padding: 28px 0; }
 .blog-entry.is-highlighted { background: var(--gold-tint); margin: 0 -16px; padding: 28px 16px; }
+.site-screenshot { max-width: 540px; margin: 16px 0; }
+.site-screenshot img { width: 100%; }
+.site-screenshot figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--ink-3); }
 .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 0.88rem; color: var(--ink-3); margin-bottom: 8px; }
 .blog-date { font-weight: 600; color: var(--ink-2); }
 .blog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
